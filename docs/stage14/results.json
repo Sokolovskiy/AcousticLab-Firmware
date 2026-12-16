@@ -1,0 +1,128 @@
+{
+  "stage13_commit": "3248f71bd8ddf15afdd477ce028c598b4b0f3fee",
+  "port": "COM42",
+  "reset_method": "esptool.reset.HardReset via EN/RTS",
+  "backup": {
+    "path": "out/stage14/flash-before-stage14.bin",
+    "bytes": 16777216,
+    "sha256": "f2082815d600334f499db7bcc39b9e934a44fb52ecc05b900926d4dc41862244",
+    "full_flash_digest_verified_before_write": true
+  },
+  "images": [
+    {
+      "path": "out/stage14/stage13-app.bin",
+      "bytes": 160640,
+      "sha256": "8da266be0ba3234927e0bdec11288b31c09270755d0a85b4c4f243de917bbc55"
+    },
+    {
+      "path": "build/acousticlab_firmware.bin",
+      "bytes": 160768,
+      "sha256": "6e1d2763775c93a2b26ef17ecc254c25a36ec3d3c1d73ce7a88df6591ada0afc"
+    },
+    {
+      "path": "build/bootloader/bootloader.bin",
+      "bytes": 21120,
+      "sha256": "9637616ca59dcb95d3f9e0d81233043185885a7550903076e86df0bc4add303e"
+    },
+    {
+      "path": "build/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "655cd209ba03a1c8b6108ac5762de3ca6e2610f23a4fbf2e99792d3894a610cf"
+    }
+  ],
+  "runs": [
+    {
+      "label": "stage13-boot",
+      "duration_seconds": 30,
+      "log_sha256": "1651650e3598c0597286911757af921c87c4fc96d5bbc8499d9286cbe42b6652",
+      "checks": {
+        "ready_exactly_once": true,
+        "memtest_ok": true,
+        "flash_psram_size": true,
+        "returned_from_app_main": true,
+        "no_error_or_panic": true,
+        "one_rom_boot": true
+      },
+      "memory_lines": [
+        "I (762) system_info: Flash 16777216 bytes; PSRAM 8388608 bytes",
+        "I (762) system_info: Free heap: internal 393887 bytes; PSRAM 8386308 bytes"
+      ],
+      "normalized_log_sha256": "780e5c650f317e523e9a9f893dc449f44340c9a0ccf2db0a1e81035a7c49ad7a",
+      "captured_until_local": "2026-12-16T11:30:41.703330+02:00",
+      "free_internal_bytes": 393887,
+      "free_psram_bytes": 8386308
+    },
+    {
+      "label": "stage14-reset-1",
+      "duration_seconds": 30,
+      "log_sha256": "1473fe413208c86a04bbd681f5ed8592bba3bb5e07174392ce54b59a05fc8865",
+      "checks": {
+        "ready_exactly_once": true,
+        "memtest_ok": true,
+        "flash_psram_size": true,
+        "returned_from_app_main": true,
+        "no_error_or_panic": true,
+        "one_rom_boot": true
+      },
+      "memory_lines": [
+        "I (762) system_info: Flash 16777216 bytes; PSRAM 8388608 bytes",
+        "I (762) system_info: Free heap: internal 393887 bytes; PSRAM 8386308 bytes",
+        "I (772) system_info: Largest free block: internal 294912 bytes; PSRAM 8257536 bytes"
+      ],
+      "normalized_log_sha256": "72d28a7936e0e48f9155de952b96dd896849965bd1da9e1a730d2389a51a20f7",
+      "captured_until_local": "2026-12-16T11:31:32.794153+02:00",
+      "free_internal_bytes": 393887,
+      "free_psram_bytes": 8386308,
+      "largest_internal_bytes": 294912,
+      "largest_psram_bytes": 8257536
+    },
+    {
+      "label": "stage14-reset-2",
+      "duration_seconds": 30,
+      "log_sha256": "1473fe413208c86a04bbd681f5ed8592bba3bb5e07174392ce54b59a05fc8865",
+      "checks": {
+        "ready_exactly_once": true,
+        "memtest_ok": true,
+        "flash_psram_size": true,
+        "returned_from_app_main": true,
+        "no_error_or_panic": true,
+        "one_rom_boot": true
+      },
+      "memory_lines": [
+        "I (762) system_info: Flash 16777216 bytes; PSRAM 8388608 bytes",
+        "I (762) system_info: Free heap: internal 393887 bytes; PSRAM 8386308 bytes",
+        "I (772) system_info: Largest free block: internal 294912 bytes; PSRAM 8257536 bytes"
+      ],
+      "normalized_log_sha256": "72d28a7936e0e48f9155de952b96dd896849965bd1da9e1a730d2389a51a20f7",
+      "captured_until_local": "2026-12-16T11:32:18.786222+02:00",
+      "free_internal_bytes": 393887,
+      "free_psram_bytes": 8386308,
+      "largest_internal_bytes": 294912,
+      "largest_psram_bytes": 8257536
+    },
+    {
+      "label": "stage14-reset-3",
+      "duration_seconds": 30,
+      "log_sha256": "1473fe413208c86a04bbd681f5ed8592bba3bb5e07174392ce54b59a05fc8865",
+      "checks": {
+        "ready_exactly_once": true,
+        "memtest_ok": true,
+        "flash_psram_size": true,
+        "returned_from_app_main": true,
+        "no_error_or_panic": true,
+        "one_rom_boot": true
+      },
+      "memory_lines": [
+        "I (762) system_info: Flash 16777216 bytes; PSRAM 8388608 bytes",
+        "I (762) system_info: Free heap: internal 393887 bytes; PSRAM 8386308 bytes",
+        "I (772) system_info: Largest free block: internal 294912 bytes; PSRAM 8257536 bytes"
+      ],
+      "normalized_log_sha256": "72d28a7936e0e48f9155de952b96dd896849965bd1da9e1a730d2389a51a20f7",
+      "captured_until_local": "2026-12-16T11:33:32.788764+02:00",
+      "free_internal_bytes": 393887,
+      "free_psram_bytes": 8386308,
+      "largest_internal_bytes": 294912,
+      "largest_psram_bytes": 8257536
+    }
+  ]
+}

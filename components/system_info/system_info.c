@@ -41,5 +41,8 @@ esp_err_t system_info_log(void)
     ESP_LOGI(TAG, "Free heap: internal %zu bytes; PSRAM %zu bytes",
              heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
              heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+    ESP_LOGI(TAG, "Largest free block: internal %zu bytes; PSRAM %zu bytes",
+             heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+             heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
     return ESP_OK;
 }
