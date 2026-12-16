@@ -1,0 +1,176 @@
+{
+  "model": "Standard YAMNet W16A16, 521 outputs (Stage 4)",
+  "linked_assets": {
+    "model_sha256": "09590e8f024d69cf13ef76e779f1e91a3902f916b89664b17e32ed19cd9f7075",
+    "inputs_sha256": "771250189cd29910ea05ecf73a59ff74733cda37d5c45805a8de944b74903737"
+  },
+  "reference_sha256": "883d556f7d7d9e40db19b7ea1d8f414572d20717b35f305aa6a54c75dfaa3aa4",
+  "image": {
+    "bin_bytes": 9047728,
+    "bin_sha256": "88e7cc6f12ad116096afd0fe9f47609343e840a5787f7dc81fc2f18a6c36bf2a",
+    "image_bytes": 9047617,
+    "static_sram_bytes": 120655
+  },
+  "flash": {
+    "covered_bytes": 9113600,
+    "before_sha256": "bb38f5ea4700e48a2d701e69d201b9b615eb3c91634f2b80d52bbe4917ceb4d5",
+    "restored": true,
+    "after_sha256": "bb38f5ea4700e48a2d701e69d201b9b615eb3c91634f2b80d52bbe4917ceb4d5"
+  },
+  "memory": [
+    {
+      "phase": "baseline",
+      "cycle": -1,
+      "internal_free": 335799,
+      "internal_largest": 241664,
+      "internal_min": 303768,
+      "psram_free": 8384808,
+      "psram_largest": 8257536,
+      "psram_min": 8384808
+    },
+    {
+      "phase": "after_rejected",
+      "cycle": -1,
+      "internal_free": 330703,
+      "internal_largest": 241664,
+      "internal_min": 139896,
+      "psram_free": 8384808,
+      "psram_largest": 8257536,
+      "psram_min": 8080408
+    },
+    {
+      "phase": "created",
+      "cycle": 0,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 8080408,
+      "psram_largest": 7995392,
+      "psram_min": 8080408
+    },
+    {
+      "phase": "first_inference",
+      "cycle": 0,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 7988568,
+      "psram_largest": 7864320,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "inferred",
+      "cycle": 0,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 7988568,
+      "psram_largest": 7864320,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "destroyed",
+      "cycle": 0,
+      "internal_free": 330703,
+      "internal_largest": 241664,
+      "internal_min": 139896,
+      "psram_free": 8384808,
+      "psram_largest": 8257536,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "created",
+      "cycle": 1,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 8080408,
+      "psram_largest": 7995392,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "first_inference",
+      "cycle": 1,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 7988568,
+      "psram_largest": 7864320,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "inferred",
+      "cycle": 1,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 7988568,
+      "psram_largest": 7864320,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "destroyed",
+      "cycle": 1,
+      "internal_free": 330703,
+      "internal_largest": 241664,
+      "internal_min": 139896,
+      "psram_free": 8384808,
+      "psram_largest": 8257536,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "created",
+      "cycle": 2,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 8080408,
+      "psram_largest": 7995392,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "first_inference",
+      "cycle": 2,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 7988568,
+      "psram_largest": 7864320,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "inferred",
+      "cycle": 2,
+      "internal_free": 184783,
+      "internal_largest": 98304,
+      "internal_min": 139896,
+      "psram_free": 7988568,
+      "psram_largest": 7864320,
+      "psram_min": 7988568
+    },
+    {
+      "phase": "destroyed",
+      "cycle": 2,
+      "internal_free": 330703,
+      "internal_largest": 241664,
+      "internal_min": 139896,
+      "psram_free": 8384808,
+      "psram_largest": 8257536,
+      "psram_min": 7988568
+    }
+  ],
+  "result": {
+    "reference_inferences": 120,
+    "cycles": 3,
+    "max_lsb_error": 0,
+    "max_desktop_lsb": 185,
+    "process_total_us": 74329985
+  },
+  "process_us": {
+    "min": 618864,
+    "mean": 619416.5416666666,
+    "median": 619281.0,
+    "p95": 619322.0,
+    "max": 629230
+  }
+}

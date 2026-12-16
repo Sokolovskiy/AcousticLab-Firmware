@@ -1,0 +1,11 @@
+.section .rodata.stage22,"a"
+.balign 16
+.global stage22_model
+stage22_model:
+.incbin "@FIXTURES@/model.data"
+.global stage22_model_end
+stage22_model_end:
+.balign 16
+.global stage22_inputs
+stage22_inputs:
+.incbin "@FIXTURES@/inputs.bin"

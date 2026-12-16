@@ -13,7 +13,7 @@ p = argparse.ArgumentParser()
 p.add_argument('--port', required=True)
 p.add_argument('--build', required=True, type=Path)
 p.add_argument('--output', required=True, type=Path)
-p.add_argument('--stage', default='stage16', choices=['stage16', 'stage17', 'stage21'])
+p.add_argument('--stage', default='stage16', choices=['stage16', 'stage17', 'stage21', 'stage22'])
 p.add_argument('--capture-app', action='store_true', help='Validate the production recording service instead of fixture firmware')
 p.add_argument('--stream-app', action='store_true', help='Validate Stage 18 continuous service and WAV coexistence')
 a = p.parse_args()
@@ -64,7 +64,7 @@ try:
             if time.monotonic()>deadline:
                 raise RuntimeError(f'Missing READY: {data[-2000:]!r}')
         port.write(b'T')
-        deadline = time.monotonic()+180
+        deadline = time.monotonic()+(600 if a.stage == 'stage22' else 180)
         with (a.output/'capture.uart').open('wb', buffering=0) as capture:
             capture.write(data)
             tail = b''
@@ -72,7 +72,7 @@ try:
                 block = port.read(4096)
                 capture.write(block)
                 diagnostic = tail + block
-                if a.stage == 'stage21' and any(marker in diagnostic for marker in
+                if a.stage in ('stage21', 'stage22') and any(marker in diagnostic for marker in
                         (b'assert failed:', b'Guru Meditation', b'abort() was called')):
                     raise RuntimeError('Device failure; inspect capture.uart')
                 tail = (tail+block)[-100:]

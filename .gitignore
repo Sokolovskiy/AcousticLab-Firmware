@@ -74,3 +74,6 @@ Desktop.ini
 /tests/espdl/managed_components/
 /tests/espdl/sdkconfig
 /tests/espdl/build/
+/tests/espdl_full/managed_components/
+/tests/espdl_full/sdkconfig
+/tests/espdl_full/build/

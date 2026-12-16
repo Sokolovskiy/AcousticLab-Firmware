@@ -79,3 +79,32 @@ Input exponent −14, output −16. Вісім заморожених integer in
 
 Команди: [build guide](build.uk.md#перевірки-esp-dl-stage-21).
 Фактичні результати/пам'ять та обмеження: [звіт Stage 21](stage21-report.uk.md).
+
+## Контрольна повнорозмірна модель Stage 22
+
+`tests/espdl_full` використовує той самий backend без змін: 6144 float
+у NHWC 1×96×64×1, scale 2⁻¹², 521 вихід sigmoid/LUT зі scale 2⁻¹⁴.
+Це **стандартна YAMNet W16A16**, не цільова Extended 522. Ваги у Flash,
+`copy_parameters=false`, internal budget 131072 B, greedy, single core.
+Модель 7563104 B і 98304 B входів запозичені без змін із
+`../AcousticLab/research/esp32s3_stage4_20261215/prepared/espdl-w16a16/`,
+research commit `9300c03599919457a8e04abeb361858b37f390c7`.
+
+Два еталони збережено в `tests/espdl_full/reference.json`: `expected` —
+усі 521 integer outputs восьми inputs, ідентичні в 120 викликах трьох
+історичних hardware captures; `desktop_expected` — відповідний Stage 4
+ESP-PPQ reference. SHA-256 обох assets і чотирьох файлів evidence зафіксовані
+там само. Генератор звіряє hashes та extraction outputs; ELF перевіряється
+окремо. Raw logs, модель і inputs лишаються в ignored `out/stage22/`.
+Історичні дані — вісім незмінних нейтральних контрольних log-mel патчів;
+класи/labels, raw audio, datasets або research code не переносяться.
+Нейтральність означає використання числових fixtures, а не синтетичність:
+патчі походять з історичного Development evaluation Stage 4.
+
+Порівняння з device reference має нульовий допуск; відома розбіжність із
+desktop до 185 LSB обліковується окремо. Вона не є новим допуском і не
+оголошується числовою еквівалентністю desktop. API/backend, Extended
+контракт та production runtime збережені. Фактична перевірка цього графа
+не підтверджує підтримку довільних графів або INT8.
+Результати: [звіт Stage 22](stage22-report.uk.md); команди й prerequisites:
+[build](build.uk.md#перевірки-повнорозмірної-моделі-stage-22).

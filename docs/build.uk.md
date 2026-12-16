@@ -1,4 +1,4 @@
-# Збірка прошивки — Stage 21
+# Збірка прошивки — Stage 22
 
 ## Обладнання та інструменти
 
@@ -329,3 +329,52 @@ Frontend додатково читає frozen `prepared/*-device.npz` і `*-refe
 `out/stage17/` fixtures/evidence та Stage 16 capture. Сам checkout без цих
 матеріалів не відтворює numerical regressions. Попередні дозволи на COM42
 були обмежені відповідними етапами й не дозволяють доступ у новому завданні.
+
+## Перевірки повнорозмірної моделі Stage 22
+
+Окремий `tests/espdl_full` використовує незмінну **стандартну YAMNet
+W16A16, 521 клас**, зі Stage 4, не Extended 522. ESP-DL і transitive locks
+ті самі, що Stage 21. Ваги залишаються у Flash (`copy_parameters=false`),
+greedy internal budget 131072 B, single core. Основний застосунок і defaults
+апаратури не змінюються; stack стенда 8192 B, debug optimization.
+
+Потрібні локальні `prepared/espdl-w16a16/model.data`, `inputs.bin`,
+`references/espdl-w16a16.json` і три `runs/espdl-w16a16/device-0N.txt`
+із `../AcousticLab/research/esp32s3_stage4_20261215/`. Генератор перевіряє
+зафіксовані hashes і всі історичні виходи; переносить лише model/inputs
+до ignored `out/stage22/fixtures`, генерує два integer reference arrays.
+Нового навчання, frontend, квантування або читання datasets немає.
+
+```powershell
+python tools/prepare_full_model_test.py
+. C:/Espressif/tools/Microsoft.v6.1.PowerShell_profile.ps1
+$env:PYTHONUTF8 = '1'
+$stage22Root = (Get-Location).Path
+python "$env:IDF_PATH/tools/idf.py" -C tests/espdl_full `
+  -B "$stage22Root/out/stage22/build" `
+  "-DSDKCONFIG=$stage22Root/out/stage22/sdkconfig" `
+  "-DSDKCONFIG_DEFAULTS=$stage22Root/sdkconfig.defaults;$stage22Root/tests/espdl_full/sdkconfig.defaults" build
+python "$env:IDF_PATH/tools/idf.py" -C tests/espdl_full -B "$stage22Root/out/stage22/build" size
+python -m esp_idf_size --format json2 --output-file out/stage22/size.json `
+  out/stage22/build/classifier_espdl_full_test.map
+python tools/summarize_full_model_test.py --build out/stage22/build `
+  --output out/stage22/linked-assets.json
+# Лише з авторизацією поточного завдання; output directory має бути новим.
+python tools/check_frontend_device.py --port COM42 --build out/stage22/build `
+  --output out/stage22/device --stage stage22
+python tools/summarize_full_model_test.py --build out/stage22/build `
+  --device out/stage22/device --size out/stage22/size.json --output out/stage22/validation.json
+```
+
+Runner зберігає зачеплені сектори перед записом, відновлює їх у `finally`
+із keep header і перевіряє SHA-256 повного readback. Backup та `state.json`
+зберігати до підтвердженого відновлення; при аварійному перериванні потрібне
+ручне відновлення з `before.bin`. Timeout Stage 22 — 600 s; panic/assert
+виявляються негайно. Стенд робить 3 × 5 × 8 exact device-reference inference,
+3 recovery inference, перевіряє стабільність warmed heaps, повернення free
+heap після destroy та integrity. Затримка idle task між inference виключена
+з timing. Час охоплює `audio_classifier_process`, включно з conversions;
+`get_result`, UART, refill та lifecycle виключені. P95 — linear percentile.
+Відоме desktop/device відхилення перевіряється окремо без tolerance.
+Host classifier/processing/service та основний build — команди вище.
+Фактичні метрики й межі: [звіт Stage 22](stage22-report.uk.md).

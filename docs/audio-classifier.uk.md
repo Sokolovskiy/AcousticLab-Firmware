@@ -9,6 +9,9 @@ service, ESP-DSP або конкретного inference runtime. Публічн
 Stage 21 додає окремий [ESP-DL backend](classifier-backend-espdl.uk.md)
 і контрольну нейтральну модель лише в ізольованому стенді. API та
 реалізація цього wrapper збережені; production audio integration відсутня.
+Stage 22 перевіряє ці ж незмінні API/backend на стандартній YAMNet W16A16
+із 521 виходом: [звіт](stage22-report.uk.md). Це окремий тестовий застосунок;
+контракт Extended 522 не змінено.
 
 ## Дані та API
 
