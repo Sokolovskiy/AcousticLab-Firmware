@@ -1,4 +1,4 @@
-# Збірка прошивки — Stage 20
+# Збірка прошивки — Stage 21
 
 ## Обладнання та інструменти
 
@@ -45,6 +45,7 @@ partitions.csv                 # NVS, PHY, один factory app
 main/                          # app_main: запис, обробка, діагностичні команди
 components/
   audio_classifier/           # незалежний API, без production inference backend
+  classifier_backend_espdl/   # окремий ESP-DL 3.3.17 backend, лише isolated test
   audio_service/              # безперервний режим, вікна, lifecycle, стан
   audio_config/               # спільна номінальна частота PCM
   audio_frontend/             # незалежні FFT512/magnitude/mel/log-mel
@@ -254,6 +255,57 @@ python "$env:IDF_PATH/tools/idf.py" -C tests/classifier `
 
 Ці команди не відкривають serial. Повний набір numerical regressions
 frontend/pipeline і його історичні prerequisites описані нижче.
+
+## Перевірки ESP-DL Stage 21
+
+SDK, target, Flash/PSRAM defaults незмінні. Manifest `tests/espdl/main` фіксує
+ESP-DL 3.3.17 commit; Component Manager потребує мережі та кешує upstream
+Git checkout. `tests/espdl/dependencies.lock` фіксує також dl_fft 0.8.0 та
+esp_new_jpeg 1.0.2. Основний застосунок backend не використовує.
+
+Для відтворення потрібні два локальні frozen assets Stage 3 з hashes у
+`tests/espdl/reference.json`. Генератор переносить тільки ці assets до ignored
+`out/`, звіряє SHA-256 і створює expected header; нічого не квантує.
+Без них checkout не відтворює hardware numerical test.
+
+```powershell
+python tools/prepare_espdl_test.py
+. C:/Espressif/tools/Microsoft.v6.1.PowerShell_profile.ps1
+$env:PYTHONUTF8 = '1'
+$stage21Root = (Get-Location).Path
+python "$env:IDF_PATH/tools/idf.py" -C tests/espdl `
+  -B "$stage21Root/out/stage21/build" `
+  "-DSDKCONFIG=$stage21Root/out/stage21/sdkconfig" `
+  "-DSDKCONFIG_DEFAULTS=$stage21Root/sdkconfig.defaults;$stage21Root/tests/espdl/sdkconfig.defaults" build
+python "$env:IDF_PATH/tools/idf.py" -C tests/espdl -B "$stage21Root/out/stage21/build" size
+python tools/summarize_espdl_test.py --build out/stage21/build `
+  --output out/stage21/linked-assets.json
+python "$env:IDF_PATH/tools/idf.py" build
+python "$env:IDF_PATH/tools/idf.py" size
+```
+
+Наступний виклик дозволений лише в межах явної авторизації COM42 для
+поточного завдання; Stage 21 її містить. Каталог output має бути новим.
+Runner зчитує від 0 до округленого на сектор максимального кінця запису
+з `flasher_args.json`, зберігає backup **перед першим write**, відновлює
+його у finally з keep header і перевіряє повний readback SHA-256.
+При перериванні процесу/живлення backup необхідно відновити вручну;
+`state.json` має підтверджувати `restored: true` до завершення роботи.
+
+```powershell
+python tools/check_frontend_device.py --port COM42 --build out/stage21/build `
+  --output out/stage21/device --stage stage21
+python tools/summarize_espdl_test.py --build out/stage21/build `
+  --device out/stage21/device --output out/stage21/validation.json
+```
+
+Стенд очікує `T` на UART 921600, виконує assertions і друкує `MEM`,
+`RESULT`, `PASS stage21`. Перевіряються відхилені create/cleanup, 4 цикли
+створення/знищення, 640 точних reference inference та 4 recovery inference,
+invalidation, окремі 32 B першого inference (Gemm shape vectors), незмінні
+free heaps наступних inference, повернення free heap
+після destroy й heap integrity. Lifetime minimum не є inference peak.
+Host-регресії classifier/processing/service — команди Stage 20 вище.
 
 ## Чиста фінальна перевірка Stage 19
 

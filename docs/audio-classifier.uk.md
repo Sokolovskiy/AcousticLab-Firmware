@@ -6,6 +6,10 @@ service, ESP-DSP або конкретного inference runtime. Публічн
 Тренованої моделі та production backend немає. Mock існує лише у
 [`classifier_harness.c`](../tests/classifier_harness.c); дослідницький код не переносився.
 
+Stage 21 додає окремий [ESP-DL backend](classifier-backend-espdl.uk.md)
+і контрольну нейтральну модель лише в ізольованому стенді. API та
+реалізація цього wrapper збережені; production audio integration відсутня.
+
 ## Дані та API
 
 `audio_classifier_config_t` задає ненульові `input_values` та `class_count`.
