@@ -13,6 +13,8 @@ p = argparse.ArgumentParser()
 p.add_argument('--port', required=True)
 p.add_argument('--build', required=True, type=Path)
 p.add_argument('--output', required=True, type=Path)
+p.add_argument('--stage', default='stage16', choices=['stage16', 'stage17'])
+p.add_argument('--capture-app', action='store_true', help='Validate the production recording service instead of fixture firmware')
 a = p.parse_args()
 a.output.mkdir(parents=True, exist_ok=False)
 build = a.build.resolve()
@@ -37,6 +39,13 @@ try:
     for offset, path in files:
         args.extend([hex(offset), str(path)])
     esptool(*args)
+    if a.capture_app:
+        for name, options in [('ambient', ['--reset']), ('partial', ['--frames', '4099']),
+                              ('stop', ['--stop-after', '1.5'])]:
+            subprocess.run([sys.executable, str(Path(__file__).with_name('capture_audio.py')),
+                            '--port', a.port, '--output', str(a.output/name), *options], check=True)
+        print('Production recording sessions passed', flush=True)
+        sys.exit(0)
     with serial.Serial(port=None, baudrate=921600, timeout=.25) as port:
         port.dtr = False
         port.rts = False
@@ -45,7 +54,7 @@ try:
         HardReset(port)()
         data = bytearray()
         deadline = time.monotonic()+30
-        while b'READY stage16\r\n' not in data and b'READY stage16\n' not in data:
+        while ('READY '+a.stage+'\n').encode() not in data.replace(b'\r\n', b'\n'):
             data.extend(port.read(1))
             if time.monotonic()>deadline:
                 raise RuntimeError(f'Missing READY: {data[-2000:]!r}')
@@ -58,7 +67,7 @@ try:
                 block = port.read(4096)
                 capture.write(block)
                 tail = (tail+block)[-100:]
-                if b'PASS stage16' in tail:
+                if ('PASS '+a.stage).encode() in tail:
                     break
             else:
                 raise RuntimeError('Hardware test timeout; inspect capture.uart')

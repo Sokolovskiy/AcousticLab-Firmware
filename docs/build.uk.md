@@ -1,4 +1,4 @@
-# Збірка прошивки — Stage 16
+# Збірка прошивки — Stage 17
 
 ## Обладнання та інструменти
 
@@ -56,11 +56,12 @@ tools/capture_audio.py          # явний запис через serial; Raw/P
 docs/                          # документація та звіт перевірки
 ```
 
-`main` поєднує `system_info` та три аудіокомпоненти. `audio_capture`
+`main` поєднує `system_info` та чотири аудіокомпоненти. `audio_capture`
 і `audio_processing` незалежні один від одного; `audio_diagnostics` читає їхню
 статистику. Конфігурація апаратури міститься у `hardware_config`, алгоритму —
-у `audio_processing.h`. `audio_frontend` має незалежний API та окремий
-тестовий застосунок; основний застосунок його не викликає. Параметри
+у `audio_processing.h`. `audio_frontend` має незалежний API та окремі
+тестові застосунки; основний застосунок обробляє Processed PCM24 після
+зупинки I²S. Параметри
 спектральної обробки містяться в `audio_frontend.h`, точні коефіцієнти —
 в `coefficients.h`. Частоту PCM винесено з `hardware_config.h` у
 `audio_config.h` зі збереженням назви константи й значення 16000 Hz.
@@ -71,6 +72,9 @@ docs/                          # документація та звіт пере
 `START <frames>`. I²S запускається лише для запису. Основний цикл блоковано
 на UART з timeout 100 мс. Після запису й передавання всі ресурси I²S та
 PSRAM-буфер запису звільняються; UART driver залишається для наступної команди.
+Із Stage 17 frontend існує одночасно з capture/DMA; повні патчі 15600 samples
+обробляються після stop/deinit з hop 8000, без padding. Його workspace та
+PSRAM output звільняються перед очікуванням DUMP; AUD5 PCM payload збережено.
 
 Розмітка: partition table `0x8000`, NVS `0x9000` / `0x6000`, PHY
 `0xF000` / `0x1000`, factory `0x10000` / `0xFF0000` (до кінця 16 MiB).
@@ -138,6 +142,51 @@ python tools/capture_audio.py --port COM42 --stop-after 1.5 --output out/stage15
 16 kHz. Host перевіряє CRC, завершеність, counters, PCM24, відсутність rail codes,
 поріг limiter, точний Processed PCM незалежним integer oracle та Peak/RMS counters.
 `out/` і аудіофайли ігноруються Git. Деталі: [audio.uk.md](audio.uk.md).
+
+## Інтеграційні перевірки Stage 17
+
+Потрібні збережені локальні `out/stage16/stage16_fixture.h`,
+`out/stage16/device/capture.uart` і Stage 15 `final-ambient-10s/raw.wav`.
+Їхні hashes записує генератор; exact WAV SHA-256 перевіряється до читання.
+Нових матеріалів із дослідницького репозиторію генератор не читає.
+
+```powershell
+python tools/prepare_pipeline_test.py
+. C:/Espressif/tools/Microsoft.v6.1.PowerShell_profile.ps1
+$env:PYTHONUTF8 = '1'
+$stage17Root = (Get-Location).Path
+python "$env:IDF_PATH/tools/idf.py" build
+python "$env:IDF_PATH/tools/idf.py" size
+python "$env:IDF_PATH/tools/idf.py" -C tests/pipeline `
+  -B "$stage17Root/out/stage17/build" `
+  "-DSDKCONFIG=$stage17Root/out/stage17/sdkconfig" `
+  "-DSDKCONFIG_DEFAULTS=$stage17Root/sdkconfig.defaults;$stage17Root/tests/pipeline/sdkconfig.defaults" build
+
+# Лише з явним дозволом на доступ до пристрою; output directories мають бути новими.
+# Кожен запуск зберігає всі перезаписані сектори й відновлює їх у finally
+# з readback SHA-256. Запуски послідовні, один власник COM42.
+python tools/check_frontend_device.py --port COM42 --build build `
+  --output out/stage17/production --capture-app
+python tools/check_frontend_device.py --port COM42 --build out/stage17/build `
+  --output out/stage17/device --stage stage17
+```
+
+Після повернення до system Python із NumPy:
+
+```powershell
+python tests/test_audio_frontend.py
+python tests/test_audio_pipeline.py
+$env:PATH = 'C:/Qt/Tools/mingw1310_64/bin;' + $env:PATH
+$env:AUDIO_TEST_CC = 'C:/Qt/Tools/mingw1310_64/bin/gcc.exe'
+python tests/test_audio_processing.py
+```
+
+Тестова збірка використовує ті самі defaults, що основна, крім stack 8192 B
+для тестових assertions/телеметрії. Наявні Stage 16 host-тести читають
+збережений Stage 16 hardware capture; нова апаратна регресія виконується
+Stage 17 harness і порівнюється з цим frozen output. Фікстури та WAV поза Git:
+чистому checkout потрібні ці локальні контрольні артефакти, щоб відтворити
+точні результати. Метрики й обмеження: [звіт Stage 17](stage17-report.uk.md).
 
 ## Джерела та адаптації базового Stage 13
 

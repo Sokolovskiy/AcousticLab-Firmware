@@ -1,0 +1,350 @@
+{
+  "base_commit": "07f2f162c242906e0c4e241585df7ac026c346f8",
+  "firmware": {
+    "bytes": 248400,
+    "sha256": "c925897e65cee61c9ba8aefe0834492be647608f477373f485a34b8755e6aac2"
+  },
+  "test_firmware": {
+    "bytes": 1430816,
+    "sha256": "0934a3dc3fd87a329a74cd3800bbca6bd76c12b8cdaed40b8d882bd78cf7bdf7"
+  },
+  "tests": {
+    "audio_processing": 10,
+    "audio_frontend_existing": 5,
+    "audio_pipeline": 6,
+    "hardware_lifecycle_cycles": 3,
+    "fixture_count": 19,
+    "array_count": 38
+  },
+  "provenance": {
+    "out\\stage16\\stage16_fixture.h": "a15ccc2539443e97e86e1f4c7ab7161c0906d640522793b7eeef00878916f9d6",
+    "out\\stage15\\final-ambient-10s\\raw.wav": "27e1fb5d9ae8344268efab214c14a56b972550bbe3d7b956e99def0197f13a53",
+    "out\\stage16\\device\\capture.uart": "ef4e631b5e4d9c0f62eaf9d6aa3f23f74e9e5447c8f2e3de149d9b28155edf7a"
+  },
+  "device_capture": {
+    "bytes": 946862,
+    "sha256": "6e5e4e6e73777c54284f2d658e8337ba13992d7facc97e8a95d19e02d89c6492"
+  },
+  "stage16_regression": {
+    "max_abs": 4.76837158203125e-07,
+    "bit_exact": false
+  },
+  "numpy_comparison": {
+    "0": {
+      "max_log_abs": 0.020972737794846097,
+      "mean_patch_log_mae": 0.00047419857293663797,
+      "max_linear_scaled": 3.444227228254904e-05
+    },
+    "1": {
+      "max_log_abs": 0.003930776249329249,
+      "mean_patch_log_mae": 7.900783813251583e-05,
+      "max_linear_scaled": 4.308330795964021e-06
+    }
+  },
+  "fixture_memory": [
+    {
+      "phase": "baseline",
+      "internal": 382815,
+      "psram": 8383016,
+      "largest_internal": 286720,
+      "largest_psram": 8257536,
+      "min_internal": 350784,
+      "min_psram": 8383016
+    },
+    {
+      "phase": "active",
+      "internal": 245611,
+      "psram": 8232140,
+      "largest_internal": 172032,
+      "largest_psram": 8126464,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "stopped",
+      "internal": 314287,
+      "psram": 8232988,
+      "largest_internal": 221184,
+      "largest_psram": 8126464,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "released",
+      "internal": 382791,
+      "psram": 8383016,
+      "largest_internal": 286720,
+      "largest_psram": 8257536,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "active",
+      "internal": 245611,
+      "psram": 8232140,
+      "largest_internal": 172032,
+      "largest_psram": 8126464,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "stopped",
+      "internal": 314287,
+      "psram": 8232988,
+      "largest_internal": 221184,
+      "largest_psram": 8126464,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "released",
+      "internal": 382791,
+      "psram": 8383016,
+      "largest_internal": 286720,
+      "largest_psram": 8257536,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "active",
+      "internal": 245611,
+      "psram": 8232140,
+      "largest_internal": 172032,
+      "largest_psram": 8126464,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "stopped",
+      "internal": 314287,
+      "psram": 8232988,
+      "largest_internal": 221184,
+      "largest_psram": 8126464,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    },
+    {
+      "phase": "released",
+      "internal": 382791,
+      "psram": 8383016,
+      "largest_internal": 286720,
+      "largest_psram": 8257536,
+      "min_internal": 213580,
+      "min_psram": 8232140
+    }
+  ],
+  "flash_restore": {
+    "production": {
+      "covered_bytes": 315392,
+      "before_sha256": "58d59d34745ce27fcf86a0bf42624d2d9367a82f7a2b2f9a6fbc501504f15467",
+      "restored": true,
+      "after_sha256": "58d59d34745ce27fcf86a0bf42624d2d9367a82f7a2b2f9a6fbc501504f15467"
+    },
+    "device": {
+      "covered_bytes": 1499136,
+      "before_sha256": "c4aaaa07cae452b256d16e018606d6afc3fd16708c43072f1758d7edb4d95591",
+      "restored": true,
+      "after_sha256": "c4aaaa07cae452b256d16e018606d6afc3fd16708c43072f1758d7edb4d95591"
+    }
+  },
+  "production": {
+    "ambient": {
+      "port": "COM42",
+      "nominal_sample_rate": 16000,
+      "requested": 160000,
+      "captured": 160000,
+      "duration_seconds": 10.0,
+      "reason": 0,
+      "dma_overflows": 0,
+      "read_errors": 0,
+      "raw": {
+        "samples": 160000,
+        "peak_fs": 0.03207290172576904,
+        "rms_fs": 0.0029012517352513495,
+        "rails": 0,
+        "nonzero": 159989
+      },
+      "processed": {
+        "samples": 160000,
+        "peak_fs": 0.125,
+        "rms_fs": 0.02502027351022001,
+        "rails": 0,
+        "nonzero": 159989
+      },
+      "actual_rms_gain": 8.623958137177084,
+      "limiter_active_samples": 29392,
+      "gain_min": 3.89453125,
+      "gain_max": 16.0,
+      "gain_mean": 15.08515859375,
+      "checks": {
+        "crc": true,
+        "reference_exact": true,
+        "raw_pcm24": true,
+        "no_capture_errors": true,
+        "no_clipping": true,
+        "below_ceiling": true,
+        "complete": true,
+        "signal_present": true,
+        "diagnostics_match": true,
+        "no_panic": true
+      },
+      "memory_lines": [
+        "I (1306) audio_memory: before internal=386415 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=354384 min_psram=8383016",
+        "I (1566) audio_memory: active internal=249211 psram=7046864 largest_internal=176128 largest_psram=6946816 min_internal=217180 min_psram=7046864",
+        "I (11566) audio_memory: stopped internal=317887 psram=7047712 largest_internal=225280 largest_psram=6946816 min_internal=217180 min_psram=7046864",
+        "I (12636) audio_memory: frontend_released internal=386391 psram=7072292 largest_internal=286720 largest_psram=6946816 min_internal=217180 min_psram=7046864",
+        "I (19166) audio_memory: released internal=386391 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=217180 min_psram=7046864"
+      ],
+      "files": {
+        "capture.uart": {
+          "bytes": 1280036,
+          "sha256": "11e482ef0f69f14075a24df821c4f675ea0469f0eabd02eeba9463a683c752d0"
+        },
+        "device.txt": {
+          "bytes": 5458,
+          "sha256": "792fa219729d8ac1df1cdde95bae1c2cc203eaa700ce2f0a89c370214e74889d"
+        },
+        "processed.wav": {
+          "bytes": 480044,
+          "sha256": "78ff68b887a92d09bc83d88d3500c496a3776ff1bfbad9982a50fbfd1904d51f"
+        },
+        "raw.wav": {
+          "bytes": 480044,
+          "sha256": "4ff0fab8bbddd13bdeffc4c371f2da75259e96726173c0bd169b65f61e5e276f"
+        }
+      }
+    },
+    "partial": {
+      "port": "COM42",
+      "nominal_sample_rate": 16000,
+      "requested": 4099,
+      "captured": 4099,
+      "duration_seconds": 0.2561875,
+      "reason": 0,
+      "dma_overflows": 0,
+      "read_errors": 0,
+      "raw": {
+        "samples": 4099,
+        "peak_fs": 0.004353642463684082,
+        "rms_fs": 0.00164353687678556,
+        "rails": 0,
+        "nonzero": 4099
+      },
+      "processed": {
+        "samples": 4099,
+        "peak_fs": 0.06965827941894531,
+        "rms_fs": 0.02629659002856896,
+        "rails": 0,
+        "nonzero": 4099
+      },
+      "actual_rms_gain": 16.0,
+      "limiter_active_samples": 0,
+      "gain_min": 16.0,
+      "gain_max": 16.0,
+      "gain_mean": 16.0,
+      "checks": {
+        "crc": true,
+        "reference_exact": true,
+        "raw_pcm24": true,
+        "no_capture_errors": true,
+        "no_clipping": true,
+        "below_ceiling": true,
+        "complete": true,
+        "signal_present": true,
+        "diagnostics_match": true,
+        "no_panic": true
+      },
+      "memory_lines": [
+        "I (20016) audio_memory: before internal=386391 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=217180 min_psram=7046864",
+        "I (20276) audio_memory: active internal=249211 psram=8323792 largest_internal=176128 largest_psram=8257536 min_internal=217180 min_psram=7046864",
+        "I (20546) audio_memory: stopped internal=317887 psram=8324640 largest_internal=225280 largest_psram=8257536 min_internal=217180 min_psram=7046864",
+        "I (20546) audio_memory: frontend_released internal=386391 psram=8349220 largest_internal=286720 largest_psram=8257536 min_internal=217180 min_psram=7046864",
+        "I (20746) audio_memory: released internal=386391 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=217180 min_psram=7046864"
+      ],
+      "files": {
+        "capture.uart": {
+          "bytes": 32828,
+          "sha256": "182d8e996f7ea51fc564e575bc8e3a076d3360d1f9f4b8586a10b1ea509d0275"
+        },
+        "device.txt": {
+          "bytes": 1243,
+          "sha256": "277a13b96d83748ad021b3ce8988abff54e0648779521e8ef988254fe2a86212"
+        },
+        "processed.wav": {
+          "bytes": 12341,
+          "sha256": "d5c4b7ee0dd5f4a197733ef70ae34ae187e08e84322d9d14f13e90ea1cb06dea"
+        },
+        "raw.wav": {
+          "bytes": 12341,
+          "sha256": "941e77d9c9833943e61219212bca1b945d25b2de4bbe6066776885e660d26b80"
+        }
+      }
+    },
+    "stop": {
+      "port": "COM42",
+      "nominal_sample_rate": 16000,
+      "requested": 160000,
+      "captured": 19968,
+      "duration_seconds": 1.248,
+      "reason": 1,
+      "dma_overflows": 0,
+      "read_errors": 0,
+      "raw": {
+        "samples": 19968,
+        "peak_fs": 0.0037124156951904297,
+        "rms_fs": 0.00048240223247005443,
+        "rails": 0,
+        "nonzero": 19967
+      },
+      "processed": {
+        "samples": 19968,
+        "peak_fs": 0.059398651123046875,
+        "rms_fs": 0.007718435719520871,
+        "rails": 0,
+        "nonzero": 19967
+      },
+      "actual_rms_gain": 16.0,
+      "limiter_active_samples": 0,
+      "gain_min": 16.0,
+      "gain_max": 16.0,
+      "gain_mean": 16.0,
+      "checks": {
+        "crc": true,
+        "reference_exact": true,
+        "raw_pcm24": true,
+        "no_capture_errors": true,
+        "no_clipping": true,
+        "below_ceiling": true,
+        "complete": true,
+        "signal_present": true,
+        "diagnostics_match": true,
+        "no_panic": true
+      },
+      "memory_lines": [
+        "I (21186) audio_memory: before internal=386391 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=217180 min_psram=7046864",
+        "I (21436) audio_memory: active internal=249211 psram=7046864 largest_internal=176128 largest_psram=6946816 min_internal=217180 min_psram=7046864",
+        "I (22696) audio_memory: stopped internal=317887 psram=7047712 largest_internal=225280 largest_psram=6946816 min_internal=217180 min_psram=7046864",
+        "I (22696) audio_memory: frontend_released internal=386391 psram=7072292 largest_internal=286720 largest_psram=6946816 min_internal=217180 min_psram=7046864",
+        "I (23536) audio_memory: released internal=386391 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=217180 min_psram=7046864"
+      ],
+      "files": {
+        "capture.uart": {
+          "bytes": 159780,
+          "sha256": "e0c1b21ab700458e4cde66e6f535e063a2a032d2c1d616adca077c147a94aed6"
+        },
+        "device.txt": {
+          "bytes": 1245,
+          "sha256": "965e3bf42ffee36f72944ea2fdded3c6cb1cd2d992cc6845b91799c2ed8e8d23"
+        },
+        "processed.wav": {
+          "bytes": 59948,
+          "sha256": "62680f6d8ad39cf0a4f6e3e68a072b1e123d17a13fff95809cd552ee22456b95"
+        },
+        "raw.wav": {
+          "bytes": 59948,
+          "sha256": "6a0b33b580f84a476f221146b80db3270dec8a55d06b4eed3d162494ac60be77"
+        }
+      }
+    }
+  }
+}

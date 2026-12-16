@@ -68,3 +68,6 @@ Desktop.ini
 /tests/frontend/managed_components/
 /tests/frontend/sdkconfig
 /tests/frontend/build/
+/tests/pipeline/managed_components/
+/tests/pipeline/sdkconfig
+/tests/pipeline/build/

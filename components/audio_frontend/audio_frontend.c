@@ -128,3 +128,15 @@ esp_err_t audio_frontend_process_pcm16(audio_frontend_t *self,
         self->normalized[i] = pcm[i] * (1.0f / 32768.0f);
     return compute(self, self->normalized, output);
 }
+
+esp_err_t audio_frontend_process_pcm24(audio_frontend_t *self,
+    const int32_t *pcm, size_t samples, float *output, size_t capacity)
+{
+    esp_err_t err = validate(self, pcm, samples, sizeof(*pcm), output, capacity);
+    if (err != ESP_OK) return err;
+    for (unsigned i = 0; i < samples; ++i)
+        if (pcm[i] < -8388608 || pcm[i] > 8388607) return ESP_ERR_INVALID_ARG;
+    for (unsigned i = 0; i < samples; ++i)
+        self->normalized[i] = pcm[i] * (1.0f / 8388608.0f);
+    return compute(self, self->normalized, output);
+}

@@ -4,6 +4,7 @@
 
 #include "audio_capture.h"
 #include "audio_diagnostics.h"
+#include "audio_frontend.h"
 #include "audio_processing.h"
 #include "driver/uart.h"
 #include "esp_heap_caps.h"
@@ -14,6 +15,7 @@
 
 static int32_t raw_block[ACOUSTICLAB_AUDIO_FRAMES];
 static int32_t processed_block[ACOUSTICLAB_AUDIO_FRAMES];
+#define FRONTEND_PATCH_HOP 8000U
 _Static_assert(ACOUSTICLAB_AUDIO_FRAMES % AUDIO_LIMITER_BLOCK == 0, "Aligned limiter blocks required");
 
 static void dump(const int32_t *recording, uint32_t count, uint32_t requested,
@@ -64,9 +66,15 @@ void app_main(void)
         int32_t *recording = heap_caps_malloc((size_t)requested * 8, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
         if (!recording) { ESP_LOGE("app", "Recording allocation failed"); continue; }
         audio_capture_handle_t capture = NULL;
-        esp_err_t err = audio_capture_init(&capture);
+        audio_frontend_t *frontend = NULL;
+        float *features = heap_caps_malloc(AUDIO_FRONTEND_OUTPUT_VALUES * sizeof(float),
+                                           MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        esp_err_t err = features ? audio_frontend_create(&frontend) : ESP_ERR_NO_MEM;
+        if (err == ESP_OK) err = audio_capture_init(&capture);
         if (err != ESP_OK) {
-            ESP_LOGE("app", "Capture init failed: %s", esp_err_to_name(err));
+            ESP_LOGE("app", "Pipeline init failed: %s", esp_err_to_name(err));
+            audio_frontend_destroy(&frontend);
+            heap_caps_free(features);
             heap_caps_free(recording);
             continue;
         }
@@ -103,10 +111,31 @@ void app_main(void)
         if (cleanup_err != ESP_OK) {
             ESP_LOGE("app", "Capture cleanup failed: %s", esp_err_to_name(cleanup_err));
             heap_caps_free(recording);
+            audio_frontend_destroy(&frontend);
+            heap_caps_free(features);
             return;
         }
         if (err != ESP_OK) ESP_LOGE("app", "Capture failed: %s", esp_err_to_name(err));
         audio_diagnostics_memory("stopped");
+        /* Batch validation: I2S is stopped before FFT; no scheduling claims.
+         * Only complete patches, hop 8000; partial tails are never padded. */
+        uint32_t patches = 0, feature_crc = 0;
+        if (!reason) {
+            for (uint32_t offset = 0; offset + AUDIO_FRONTEND_INPUT_SAMPLES <= count;
+                 offset += FRONTEND_PATCH_HOP) {
+                err = audio_frontend_process_pcm24(frontend, recording + requested + offset,
+                    AUDIO_FRONTEND_INPUT_SAMPLES, features, AUDIO_FRONTEND_OUTPUT_VALUES);
+                if (err != ESP_OK) { reason = 4; break; }
+                feature_crc = esp_rom_crc32_le(feature_crc, (const uint8_t *)features,
+                    AUDIO_FRONTEND_OUTPUT_VALUES * sizeof(float));
+                ++patches;
+            }
+        }
+        ESP_LOGI("app", "Frontend patches=%" PRIu32 " hop=%u crc=%08" PRIx32 " status=%s",
+                 patches, FRONTEND_PATCH_HOP, feature_crc, esp_err_to_name(err));
+        audio_frontend_destroy(&frontend);
+        heap_caps_free(features);
+        audio_diagnostics_memory("frontend_released");
         if (count < requested) memmove(recording + count, recording + requested, count * sizeof(int32_t));
         ESP_LOGI("app", "Capture complete frames=%" PRIu32 " reason=%" PRIu32 "; send DUMP or DISCARD", count, reason);
         /* Bound the retained recording lifetime even if the host disappears. */

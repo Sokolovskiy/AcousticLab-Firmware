@@ -56,7 +56,14 @@ UART0: boot/system_info 115200, після останнього memory-рядк�
 статичні PCM-буфери по 256 int32. `S` під час запису зупиняє його на межі read.
 Це сервіс контрольного запису, а не безперервний streaming transport.
 
-Після stop/deinit друкується діагностика й `Capture complete ...`.
+Із Stage 17 до I²S init також створюється frontend (internal workspace і
+ESP-DSP tables), вихідний патч 24576 B у PSRAM. Після stop/deinit frontend
+читає Processed PCM24 із запису: повні патчі 15600 samples, application hop
+8000 samples. Короткий запис не доповнюється нулями; STOP/error пропускає
+frontend. Лог `Frontend patches=... hop=8000 crc=... status=...` містить
+накопичувальний CRC32 усіх log-mel патчів, без передачі ознак через AUD5.
+Потім frontend і output звільняються (`frontend_released`), друкується
+`Capture complete ...`. Обробка не виконує FFT під час I²S read.
 `DUMP\n` передає бінарний пакет; інша команда, наприклад `DISCARD\n`,
 звільняє запис без передавання. Без команди буфер звільняється приблизно
 через 30 секунд (за відсутності вхідних байтів). Після цього — `Audio ready`.
@@ -73,7 +80,7 @@ I²S не працює під час DUMP. Логування діагности
 | 3 | Номінальна sample rate із hardware_config |
 | 4 | DMA queue overflows |
 | 5 | Read errors, включно з прогрівом |
-| 6 | Reason: 0 complete, 1 STOP, 2 capture error, 3 processing error |
+| 6 | Reason: 0 complete, 1 STOP, 2 capture error, 3 processing error, 4 frontend error |
 | 7 | Запитані frames |
 
 Далі `frames` Raw int32 LE, `frames` Processed int32 LE і uint32 LE CRC32

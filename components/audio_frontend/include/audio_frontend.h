@@ -30,6 +30,10 @@ esp_err_t audio_frontend_create(audio_frontend_t **out);
  * Buffers must not overlap. On failure, output contents are unspecified. */
 esp_err_t audio_frontend_process_pcm16(audio_frontend_t *self,
     const int16_t *pcm, size_t samples, float *output, size_t capacity);
+/* Signed PCM24-in-int32, [-8388608,8388607], scaled by 1/8388608.
+ * Preserves all 24 bits; uses the existing internal normalization workspace. */
+esp_err_t audio_frontend_process_pcm24(audio_frontend_t *self,
+    const int32_t *pcm, size_t samples, float *output, size_t capacity);
 /* Normalized mono float input in [-1,1], finite only; no implicit padding.
  * PCM24 callers may explicitly scale by 1/8388608 before calling. */
 esp_err_t audio_frontend_process_f32(audio_frontend_t *self,

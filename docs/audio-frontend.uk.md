@@ -1,8 +1,8 @@
-# Компонент audio_frontend — Stage 16
+# Компонент audio_frontend — Stage 16/17
 
 Незалежний ESP-IDF компонент. Залежності: `audio_config` (спільна частота
-PCM), ESP-DSP **1.8.2**, ESP-IDF heap і FreeRTOS. Основний застосунок
-оголошує build dependency, але не викликає frontend. Залежностей від
+PCM), ESP-DSP **1.8.2**, ESP-IDF heap і FreeRTOS. Із Stage 17 основний застосунок
+викликає frontend після зупинки I²S для Processed PCM24. Залежностей від
 мікрофона, `audio_capture`, Gain + Limiter і нейромережі немає.
 
 ## Контракт Stage 8
@@ -12,8 +12,10 @@ PCM), ESP-DSP **1.8.2**, ESP-IDF heap і FreeRTOS. Основний застос
 Точні FP32 коефіцієнти Hann/mel збережено в `coefficients.h`.
 
 - Mono 16 kHz, рівно 15600 відліків: PCM16 або finite float32 у [-1,1].
-  PCM16 масштабується на 1/32768. PCM24 викликач може явно масштабувати
-  на 1/8388608; компонент захоплення не змінюється.
+  PCM16 масштабується на 1/32768. `audio_frontend_process_pcm24` приймає
+  signed PCM24-in-int32 у [-8388608,8388607] та масштабує на 1/8388608
+  у наявному internal workspace. Усі PCM24 integer точно подаються у FP32;
+  перетворення не відкидає молодші 8 бітів. Компонент захоплення не змінюється.
 - Periodic Hann 400; hop 160; 96 frames. Complex FFT512 без нормалізації,
   112 нулів праворуч; 257 позитивних bins разом із DC/Nyquist.
 - Magnitude `sqrt(re²+im²)`; 64 mel-смуги 125–7500 Hz, mel scale
@@ -74,6 +76,8 @@ ESP-DSP отримується Component Manager; version/content hash зафі�
 Адаптації: lifecycle з поверненням помилок замість abort; попередньо виділений
 workspace замість benchmark globals; API PCM16 і float32; перевірки finite,
 bounds і overlap; ownership і deinit. Послідовність DSP операцій і біти
-коефіцієнтів збережено. UART, fixtures і телеметрія є лише в `tests/frontend`.
+коефіцієнтів збережено. Контрольні fixtures залишаються лише у тестових
+застосунках `tests/frontend` і `tests/pipeline`, поза основною прошивкою.
 
 Відтворення та фактичні метрики: [звіт Stage 16](stage16-report.uk.md).
+PCM24 API та спільний lifecycle: [звіт Stage 17](stage17-report.uk.md).
