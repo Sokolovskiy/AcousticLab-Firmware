@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "split": "evaluation",
+      "category": "speech",
+      "record_id": "librispeech:7176-92135-0018",
+      "path": "audio/librispeech-7176-92135-0018.flac",
+      "sha256": "383cfcbb7e5e785ba590aa3acfe038ad2bc57886abd5c15d43b1732b7735f6a6",
+      "source_category": "Speech",
+      "license": "CC BY 4.0",
+      "attribution": "LibriVox speaker 7176",
+      "source_url": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+      "excerpt_start_sample": 63720,
+      "excerpt_samples": 15600,
+      "wav_sha256": "3c9d757cecd24f7fe92b741176d2e03724d33efd8eefeaf914325063124ba722",
+      "adaptation": "mono mean, resample_poly to16k, center0.975s, PCM24; device Gain16+Limiter",
+      "original_annotation_sha256": "5e583d34cc4fd8677966b44c957d2e156c39a0d8ec99b8bc5416aed36c7b9471"
+    },
+    {
+      "split": "evaluation",
+      "category": "other",
+      "record_id": "esc50:169508",
+      "path": "audio/4-169508-A-37.wav",
+      "sha256": "1b78f0e61352c9d8d4c95987ba852cc3f9e84c3d6a4f3be7424e2704057570a2",
+      "source_category": "clock_alarm",
+      "license": "CC0",
+      "attribution": "- [4-169508-A.ogg]: clip derived from Alarm Clock (High Quality).wav (http://www.freesound.org/people/Olalr/sounds/169508/) by Olalr [CC0]",
+      "source_url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/4-169508-A-37.wav",
+      "excerpt_start_sample": 32200,
+      "excerpt_samples": 15600,
+      "wav_sha256": "068601832f2fc9aa5aeb4557d2f0a85d863c989d7dc33163077546f6a3e29e7f",
+      "adaptation": "mono mean, resample_poly to16k, center0.975s, PCM24; device Gain16+Limiter",
+      "original_annotation_sha256": "edf587bcd91733602910d511e8bb6b2ba7f3b207be3b4cbfe01763243a6ac339"
+    },
+    {
+      "split": "evaluation",
+      "category": "nature",
+      "record_id": "esc50:157487",
+      "path": "audio/3-157487-A-10.wav",
+      "sha256": "2acadf44d110c13b39bf17d6db9afa13bb4db19c8b3147b1a61b4f492caf1e97",
+      "source_category": "rain",
+      "license": "CC0",
+      "attribution": "- [3-157487-A.ogg]: clip derived from rain_near_smooth.aif (http://www.freesound.org/people/loopbasedmusic/sounds/157487/) by loopbasedmusic [CC0]",
+      "source_url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/3-157487-A-10.wav",
+      "excerpt_start_sample": 32200,
+      "excerpt_samples": 15600,
+      "wav_sha256": "506a862a6486d3d867bb2755f9fa0a89c61f24684729e0b0c473e507ef677d43",
+      "adaptation": "mono mean, resample_poly to16k, center0.975s, PCM24; device Gain16+Limiter",
+      "original_annotation_sha256": "46a9ca315fd3f6e8738f40f3e4390428061c81d5bcc345d7c0b6b8b7c0f28a7e"
+    }
+  ],
+  "pcm_sha256": "dfd89de670f119f4878b58f6ce2af76e3009aa918697ab8ad42e477d84d106a4"
+}

@@ -1,0 +1,7 @@
+dependencies:
+  esp-dl:
+    git: https://github.com/espressif/esp-dl.git
+    path: esp-dl
+    version: e7eba2388d892a71d99c2c9baf3d8e5dbac0cf1a
+  espressif/dl_fft: "==0.8.0"
+  espressif/esp_new_jpeg: "==1.0.2"

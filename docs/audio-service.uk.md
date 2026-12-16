@@ -1,4 +1,53 @@
-# Безперервний аудіосервіс — Stage 18
+# Безперервний аудіосервіс — Stage 24
+
+## Live-класифікація 0.7.0-dev
+
+`CLASSIFY START` явно запускає INMP441 → незмінний Gain×16+Limiter →
+frontend → Extended522 W16A16 / ESP-DL3.3.17. Задача capture/frontend
+працює на core0, окрема single-core inference задача — на core1.
+Інтерфейси `audio_classifier` і backend незмінні. Після boot мікрофон
+не запускається автоматично. WAV-транспорт є лише в окремому тестовому
+проєкті, не в користувацькому live-інтерфейсі.
+
+Сервіс і далі має одного caller: main виконує start, передає власність
+capture-задачі для step/exchange/stop і повертає її після join. Сам сервіс
+не створює задач. Logging сервісу виконується перед запуском задач або
+після їх завершення. Active STATUS використовує snapshot live-контролера,
+а UART Top5 виконується лише в main поза lock захоплення.
+
+`audio_service_exchange_patch` обмінює вказівник на найновіший завершений
+патч з disjoint caller-owned буфером точно6144 float. Повертає sequence
+(від1 після кожного start) і timestamp початку frontend у boot µs.
+Без готового патча повертає `ESP_ERR_INVALID_STATE`, без зміни вказівників.
+Це timestamp обробки завершеного PCM-вікна, не апаратний ADC timestamp.
+
+Використано рівно три заздалегідь виділені feature-буфери по24576B:
+один належить сервісу, два — live-контролеру. Під mutex обмінюються лише
+вказівники й metadata. Pending можна замінити новішим; processing буфер
+незмінний до повернення inference. `replaced` рахує такі заміни окремо
+від PCM losses. `cancelled` — відкинуті при STOP, `failed` — невдалі inference.
+Після STOP: windows = inferred + replaced + cancelled + failed.
+Результат також має один slot; `result_replaced` рахує його заміни до читання.
+
+`CLASSIFY STATUS` повертає прогрес і snapshots free heap після inference;
+окремі `audio_memory` поля показують current free/largest і lifetime minima.
+`CLASSIFY STOP` припиняє capture, очікує поточний inference, очищає scores
+та звільняє буфери тільки після завершення задач, які ними користуються.
+Stack high-water marks виводяться при STOP у bytes за ESP-IDF.
+Cleanup failure зберігає сервісні handles; повторний STOP дозволяє cleanup.
+Діагностичні команди доступні лише після зупинки класифікації та cleanup.
+
+Top5: rank, index, class name, незалежний score, sequence, inference_us і
+age_us. Однакові scores впорядковано за зростанням index. Softmax, thresholds
+і спеціальної логіки Drone немає. inference_us охоплює classifier/backend
+process; age_us рахується від timestamp патча до читання результату main.
+Частота результатів визначається фактичним inference; cadence500ms не є SLA.
+При помилці pending scores скидаються, STOP очікує власників буферів.
+Upstream abort/reset — провал апаратної перевірки.
+
+Докази та межі: [Stage24](stage24-report.uk.md).
+
+## Збережений STREAM-контракт Stage18
 
 `audio_service` додає окремий потоковий режим основної прошивки 0.4.0-dev.
 Він працює до явної зупинки або помилки. Тривалість не обмежена розміром

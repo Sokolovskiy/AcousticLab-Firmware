@@ -110,6 +110,22 @@ int main(void)
         released();
     }
     puts("PASS: 3 restarts, 189 exact overlapping windows, continuous limiter, no step allocations");
+    {
+        float *spare = heap_caps_malloc(AUDIO_FRONTEND_OUTPUT_VALUES*sizeof(float), 0);
+        uint64_t sequence = 0;
+        int64_t timestamp = -1;
+        assert(audio_service_start() == ESP_OK);
+        assert(audio_service_exchange_patch(NULL, AUDIO_FRONTEND_OUTPUT_VALUES, &sequence, &timestamp) == ESP_ERR_INVALID_ARG);
+        assert(audio_service_exchange_patch(&spare, AUDIO_FRONTEND_OUTPUT_VALUES, &sequence, &timestamp) == ESP_ERR_INVALID_STATE);
+        for (int i=0; i<100; ++i) assert(audio_service_step() == ESP_OK);
+        assert(audio_service_exchange_patch(&spare, AUDIO_FRONTEND_OUTPUT_VALUES, &sequence, &timestamp) == ESP_OK);
+        assert(sequence == 2 && timestamp >= 0);
+        assert(audio_service_exchange_patch(&spare, AUDIO_FRONTEND_OUTPUT_VALUES, &sequence, &timestamp) == ESP_ERR_INVALID_STATE);
+        assert(audio_service_stop() == ESP_OK);
+        heap_caps_free(spare);
+        released();
+    }
+    puts("PASS: latest completed patch exchange, single consumption, stop ownership");
     for (int i=1; i<=2; ++i) {
         fail_alloc = allocations+i;
         assert(audio_service_start() == ESP_ERR_NO_MEM); released();

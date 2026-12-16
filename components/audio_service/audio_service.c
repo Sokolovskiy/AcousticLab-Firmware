@@ -28,6 +28,8 @@ static struct {
     audio_diagnostics_t diagnostics;
     audio_capture_stats_t errors;
     uint64_t patches;
+    bool patch_ready;
+    int64_t patch_timestamp_us;
     uint32_t crc;
     int64_t fft_max_us, step_max_us;
     esp_err_t error, cleanup_error;
@@ -35,6 +37,22 @@ static struct {
 static int32_t raw[ACOUSTICLAB_AUDIO_FRAMES], processed[ACOUSTICLAB_AUDIO_FRAMES];
 
 bool audio_service_is_idle(void) { return service.state == IDLE; }
+
+esp_err_t audio_service_exchange_patch(float **buffer, size_t capacity,
+                                     uint64_t *sequence, int64_t *timestamp_us)
+{
+    if (!buffer || !*buffer || !sequence || !timestamp_us ||
+        capacity != AUDIO_FRONTEND_OUTPUT_VALUES || *buffer == service.features)
+        return ESP_ERR_INVALID_ARG;
+    if (service.state != RUNNING || !service.patch_ready) return ESP_ERR_INVALID_STATE;
+    float *completed = service.features;
+    service.features = *buffer;
+    *buffer = completed;
+    *sequence = service.patches;
+    *timestamp_us = service.patch_timestamp_us;
+    service.patch_ready = false;
+    return ESP_OK;
+}
 
 void audio_service_log(void)
 {
@@ -75,6 +93,7 @@ esp_err_t audio_service_stop(void)
     service.window = NULL;
     service.features = NULL;
     service.filled = 0;
+    service.patch_ready = false;
     service.cleanup_error = ESP_OK;
     service.state = IDLE;
     return ESP_OK;
@@ -133,6 +152,8 @@ esp_err_t audio_service_step(void)
                 service.crc = esp_rom_crc32_le(service.crc, (const uint8_t *)service.features,
                     AUDIO_FRONTEND_OUTPUT_VALUES * sizeof(float));
                 ++service.patches;
+                service.patch_ready = true;
+                service.patch_timestamp_us = fft_begin;
                 service.filled -= PATCH_HOP;
                 memmove(service.window, service.window + PATCH_HOP, service.filled * sizeof(int32_t));
             }

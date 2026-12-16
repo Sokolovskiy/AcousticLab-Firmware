@@ -1,0 +1,104 @@
+{
+  "samples": [
+    {
+      "sample": 0,
+      "category": "Speech",
+      "inference_us": 630170,
+      "frontend_us": 55190,
+      "top5": [
+        {
+          "index": 0,
+          "name": "Speech",
+          "score": 0.99749756
+        },
+        {
+          "index": 521,
+          "name": "Drone",
+          "score": 0.5
+        },
+        {
+          "index": 132,
+          "name": "Music",
+          "score": 0.00671387
+        },
+        {
+          "index": 3,
+          "name": "Narration, monologue",
+          "score": 0.00030518
+        },
+        {
+          "index": 500,
+          "name": "Inside, small room",
+          "score": 0.00030518
+        }
+      ]
+    },
+    {
+      "sample": 1,
+      "category": "clock_alarm",
+      "inference_us": 619732,
+      "frontend_us": 55082,
+      "top5": [
+        {
+          "index": 521,
+          "name": "Drone",
+          "score": 0.98199463
+        },
+        {
+          "index": 383,
+          "name": "Telephone",
+          "score": 0.88079834
+        },
+        {
+          "index": 384,
+          "name": "Telephone bell ringing",
+          "score": 0.88079834
+        },
+        {
+          "index": 382,
+          "name": "Alarm",
+          "score": 0.7310791
+        },
+        {
+          "index": 389,
+          "name": "Alarm clock",
+          "score": 0.2689209
+        }
+      ]
+    },
+    {
+      "sample": 2,
+      "category": "rain",
+      "inference_us": 619656,
+      "frontend_us": 54923,
+      "top5": [
+        {
+          "index": 283,
+          "name": "Rain",
+          "score": 0.2689209
+        },
+        {
+          "index": 285,
+          "name": "Rain on surface",
+          "score": 0.2689209
+        },
+        {
+          "index": 294,
+          "name": "Vehicle",
+          "score": 0.2689209
+        },
+        {
+          "index": 521,
+          "name": "Drone",
+          "score": 0.2689209
+        },
+        {
+          "index": 282,
+          "name": "Water",
+          "score": 0.11920166
+        }
+      ]
+    }
+  ],
+  "accuracy_claim": false
+}

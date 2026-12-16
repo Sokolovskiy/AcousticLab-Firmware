@@ -13,6 +13,7 @@
 #include "esp_rom_crc.h"
 #include "hardware_config.h"
 #include "system_info.h"
+#include "live_classifier.h"
 
 static int32_t raw_block[ACOUSTICLAB_AUDIO_FRAMES];
 static int32_t processed_block[ACOUSTICLAB_AUDIO_FRAMES];
@@ -74,12 +75,27 @@ void app_main(void)
         bool too_long = false;
         for (;;) {
             uint8_t byte;
+            live_classifier_poll();
             if (uart_read_bytes(UART_NUM_0, &byte, 1, pdMS_TO_TICKS(100)) != 1) continue;
             if (byte == '\n') break;
             if (length + 1 < sizeof(line)) line[length++] = (char)byte;
             else too_long = true;
         }
         line[length] = 0;
+        if (!too_long && !strcmp(line, "CLASSIFY START")) {
+            ESP_LOGI("app", "Classifier start: %s", esp_err_to_name(live_classifier_start()));
+            continue;
+        }
+        if (!too_long && !strcmp(line, "CLASSIFY STOP")) { live_classifier_stop(); continue; }
+        if (!too_long && !strcmp(line, "CLASSIFY STATUS")) {
+            live_classifier_status();
+            audio_diagnostics_memory("classify_status");
+            continue;
+        }
+        if (live_classifier_active()) {
+            ESP_LOGW("app", "Stop classification before diagnostics");
+            continue;
+        }
         if (!too_long && !strcmp(line, "STATUS")) { audio_service_log(); continue; }
         if (!too_long && !strcmp(line, "STOP")) {
             esp_err_t cleanup = audio_service_stop();

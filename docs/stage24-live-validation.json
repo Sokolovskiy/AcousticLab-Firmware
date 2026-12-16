@@ -1,0 +1,415 @@
+{
+  "passed": true,
+  "sessions": [
+    {
+      "index": 0,
+      "continuous_seconds": 12,
+      "windows": 32,
+      "inferred": 24,
+      "replaced": 7,
+      "cancelled": 1,
+      "warmed_heap": {
+        "observations": 0,
+        "unique": []
+      }
+    },
+    {
+      "index": 1,
+      "continuous_seconds": 12,
+      "windows": 30,
+      "inferred": 22,
+      "replaced": 6,
+      "cancelled": 2,
+      "warmed_heap": {
+        "observations": 0,
+        "unique": []
+      }
+    },
+    {
+      "index": 2,
+      "continuous_seconds": 12,
+      "windows": 30,
+      "inferred": 22,
+      "replaced": 6,
+      "cancelled": 2,
+      "warmed_heap": {
+        "observations": 0,
+        "unique": []
+      }
+    },
+    {
+      "index": 3,
+      "continuous_seconds": 600.0,
+      "windows": 1206,
+      "inferred": 923,
+      "replaced": 282,
+      "cancelled": 1,
+      "warmed_heap": {
+        "observations": 58,
+        "unique": [
+          [
+            47895,
+            7849720
+          ]
+        ]
+      }
+    }
+  ],
+  "released_heap": [
+    [
+      347879,
+      8383016
+    ],
+    [
+      347879,
+      8383016
+    ],
+    [
+      347879,
+      8383016
+    ],
+    [
+      347879,
+      8383016
+    ]
+  ],
+  "timing": {
+    "samples": 923,
+    "inference_ms": {
+      "min": 634.133,
+      "mean": 640.7672091007585,
+      "median": 636.632,
+      "p95": 656.1777000000001,
+      "max": 658.714
+    },
+    "result_age_ms": {
+      "min": 769.855,
+      "mean": 1018.5870422535211,
+      "median": 989.875,
+      "p95": 1275.8819,
+      "max": 1289.707
+    },
+    "host_result_interval_ms": {
+      "min": 510.84569999875384,
+      "mean": 652.9844689804771,
+      "median": 686.2444500002312,
+      "p95": 711.697940000704,
+      "max": 793.8916000002791
+    }
+  },
+  "memory": {
+    "boot": {
+      "session": -1,
+      "active": false,
+      "phase": "idle",
+      "internal_free": 352999,
+      "psram_free": 8383016,
+      "internal_largest": 258048,
+      "psram_largest": 8257536,
+      "internal_lifetime_min": 320968,
+      "psram_lifetime_min": 8383016
+    },
+    "long_session_current_ranges": {
+      "internal_free": [
+        47851,
+        47895
+      ],
+      "psram_free": [
+        7849720,
+        7849720
+      ],
+      "internal_largest": [
+        31744,
+        31744
+      ],
+      "psram_largest": [
+        7733248,
+        7733248
+      ],
+      "internal_lifetime_min": [
+        44424,
+        44424
+      ],
+      "psram_lifetime_min": [
+        7849720,
+        7849720
+      ]
+    },
+    "released": [
+      {
+        "session": 0,
+        "active": false,
+        "phase": "classify_status",
+        "internal_free": 347879,
+        "psram_free": 8383016,
+        "internal_largest": 258048,
+        "psram_largest": 8257536,
+        "internal_lifetime_min": 44424,
+        "psram_lifetime_min": 7849720
+      },
+      {
+        "session": 1,
+        "active": false,
+        "phase": "classify_status",
+        "internal_free": 347879,
+        "psram_free": 8383016,
+        "internal_largest": 258048,
+        "psram_largest": 8257536,
+        "internal_lifetime_min": 44424,
+        "psram_lifetime_min": 7849720
+      },
+      {
+        "session": 2,
+        "active": false,
+        "phase": "classify_status",
+        "internal_free": 347879,
+        "psram_free": 8383016,
+        "internal_largest": 258048,
+        "psram_largest": 8257536,
+        "internal_lifetime_min": 44424,
+        "psram_lifetime_min": 7849720
+      },
+      {
+        "session": 3,
+        "active": false,
+        "phase": "classify_status",
+        "internal_free": 347879,
+        "psram_free": 8383016,
+        "internal_largest": 258048,
+        "psram_largest": 8257536,
+        "internal_lifetime_min": 44424,
+        "psram_lifetime_min": 7849720
+      }
+    ]
+  },
+  "stack_high_water": [
+    {
+      "session": 0,
+      "capture_bytes": 7252,
+      "inference_bytes": 6424
+    },
+    {
+      "session": 1,
+      "capture_bytes": 7248,
+      "inference_bytes": 6420
+    },
+    {
+      "session": 2,
+      "capture_bytes": 7248,
+      "inference_bytes": 6420
+    },
+    {
+      "session": 3,
+      "capture_bytes": 4972,
+      "inference_bytes": 6420
+    }
+  ],
+  "frontend": [
+    {
+      "session": 0,
+      "fft_max_us": 74116,
+      "step_max_us": 96674
+    },
+    {
+      "session": 1,
+      "fft_max_us": 74488,
+      "step_max_us": 97026
+    },
+    {
+      "session": 2,
+      "fft_max_us": 75146,
+      "step_max_us": 97677
+    },
+    {
+      "session": 3,
+      "fft_max_us": 74988,
+      "step_max_us": 97508
+    }
+  ],
+  "pcm": [
+    {
+      "session": 0,
+      "samples": 270080,
+      "patches": 32
+    },
+    {
+      "session": 1,
+      "samples": 252928,
+      "patches": 30
+    },
+    {
+      "session": 2,
+      "samples": 252672,
+      "patches": 30
+    },
+    {
+      "session": 3,
+      "samples": 9661184,
+      "patches": 1206
+    }
+  ],
+  "manual_examples": [
+    {
+      "user_reported_sound": "speech",
+      "boundary_basis": "Approximate chat receipt times; diesel is trailing15s because duration was not supplied",
+      "interval_utc": [
+        1797436578.811215,
+        1797436634.0016258
+      ],
+      "result_count": 84,
+      "selection": "Middle result by receive time",
+      "representative": {
+        "session": 3,
+        "window": 220,
+        "received_utc": 1797436606.8400536,
+        "received_monotonic": 11624.8187502,
+        "inference_us": 635018,
+        "age_us": 993875,
+        "top5": [
+          {
+            "rank": 1,
+            "index": 0,
+            "name": "Speech",
+            "score": 0.95257568
+          },
+          {
+            "rank": 2,
+            "index": 521,
+            "name": "Drone",
+            "score": 0.7310791
+          },
+          {
+            "rank": 3,
+            "index": 518,
+            "name": "Television",
+            "score": 0.01800537
+          },
+          {
+            "rank": 4,
+            "index": 3,
+            "name": "Narration, monologue",
+            "score": 0.00671387
+          },
+          {
+            "rank": 5,
+            "index": 500,
+            "name": "Inside, small room",
+            "score": 0.00671387
+          }
+        ]
+      }
+    },
+    {
+      "user_reported_sound": "diesel motor",
+      "boundary_basis": "Approximate chat receipt times; diesel is trailing15s because duration was not supplied",
+      "interval_utc": [
+        1797436634.0016258,
+        1797436649.0016258
+      ],
+      "result_count": 23,
+      "selection": "Middle result by receive time",
+      "representative": {
+        "session": 3,
+        "window": 289,
+        "received_utc": 1797436641.5269403,
+        "received_monotonic": 11659.5056374,
+        "inference_us": 648674,
+        "age_us": 1187808,
+        "top5": [
+          {
+            "rank": 1,
+            "index": 521,
+            "name": "Drone",
+            "score": 0.5
+          },
+          {
+            "rank": 2,
+            "index": 294,
+            "name": "Vehicle",
+            "score": 0.2689209
+          },
+          {
+            "rank": 3,
+            "index": 337,
+            "name": "Engine",
+            "score": 0.2689209
+          },
+          {
+            "rank": 4,
+            "index": 342,
+            "name": "Medium engine (mid frequency)",
+            "score": 0.2689209
+          },
+          {
+            "rank": 5,
+            "index": 346,
+            "name": "Idling",
+            "score": 0.2689209
+          }
+        ]
+      }
+    },
+    {
+      "user_reported_sound": "birds",
+      "boundary_basis": "Approximate chat receipt times; diesel is trailing15s because duration was not supplied",
+      "interval_utc": [
+        1797436773.4830492,
+        1797436811.1950145
+      ],
+      "result_count": 57,
+      "selection": "Middle result by receive time",
+      "representative": {
+        "session": 3,
+        "window": 591,
+        "received_utc": 1797436792.3169768,
+        "received_monotonic": 11810.2956738,
+        "inference_us": 634411,
+        "age_us": 979937,
+        "top5": [
+          {
+            "rank": 1,
+            "index": 67,
+            "name": "Animal",
+            "score": 0.7310791
+          },
+          {
+            "rank": 2,
+            "index": 103,
+            "name": "Wild animals",
+            "score": 0.5
+          },
+          {
+            "rank": 3,
+            "index": 106,
+            "name": "Bird",
+            "score": 0.5
+          },
+          {
+            "rank": 4,
+            "index": 107,
+            "name": "Bird vocalization, bird call, bird song",
+            "score": 0.5
+          },
+          {
+            "rank": 5,
+            "index": 108,
+            "name": "Chirp, tweet",
+            "score": 0.2689209
+          }
+        ]
+      }
+    }
+  ],
+  "image": {
+    "bin_bytes": 9004096,
+    "sha256": "5334d7abe9c69eb67d8031f4195f3edb6b274b5729c88fd03e241e7e6a98d276",
+    "image_bytes": 9003977,
+    "static_sram_bytes": 103431
+  },
+  "notes": [
+    "Lifetime minima span the whole boot, including previous sessions.",
+    "Result age starts at frontend start, not at the ADC.",
+    "Host receive intervals include serial read batching.",
+    "Sound labels are user-reported; this is not an accuracy certification."
+  ]
+}

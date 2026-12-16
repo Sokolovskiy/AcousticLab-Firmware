@@ -378,3 +378,74 @@ heap після destroy та integrity. Затримка idle task між infere
 Відоме desktop/device відхилення перевіряється окремо без tolerance.
 Host classifier/processing/service та основний build — команди вище.
 Фактичні метрики й межі: [звіт Stage 22](stage22-report.uk.md).
+
+## Актуальний Stage24: Extended522 і live-класифікація
+
+Production0.7.0-dev включає ESP-DL3.3.17 (той самий gitSHA Stage21/22),
+ESP-DSP1.8.2 і незмінні hardware defaults. Класифікатор запускається явно
+через `CLASSIFY START`; UART2Mbaud, LF-команди. Контракт —
+[audio-service](audio-service.uk.md), фактичні перевірки — [звіт](stage24-report.uk.md).
+
+Модель та class names генеруються в ignored `out/stage24/w16a16/`.
+Чистий checkout потребує локальних оригінальних H5, drone column,
+Extended FP32 TFLite, class map і frozen Stage4 calibration/evaluation.
+SHA256 та походження — [manifest](stage24-model-manifest.json).
+Перед повторенням зберегти старий `out/stage24` під іншим іменем;
+генератори FP32/PTQ не перезаписують завершений експорт.
+
+```powershell
+& ../AcousticLab/.venv/Scripts/python.exe -B tools/prepare_stage24_fp32.py
+& ../AcousticLab/research/esp32s3_stage3_20261214/deps/python/Scripts/python.exe -B tools/export_stage24.py
+. C:/Espressif/tools/Microsoft.v6.1.PowerShell_profile.ps1
+$env:PYTHONUTF8 = '1'
+$stage24Root = (Get-Location).Path
+python "$env:IDF_PATH/tools/idf.py" -B out/stage24/live-build `
+  "-DSDKCONFIG=$stage24Root/out/stage24/live-sdkconfig" build
+python tools/verify_stage24_payload.py --mode live
+python -m esp_idf_size --format json2 --output-file out/stage24/live-size.json `
+  out/stage24/live-build/acousticlab_firmware.map
+```
+
+Ізольовані стенди: `tests/espdl_extended` (frozen числові inputs і trace),
+`tests/espdl_audio` (PCM24 контрольних WAV → processing/frontend → ESP-DL).
+Останній потребує `tools/prepare_stage24_wav.py` у TensorFlow-середовищі
+вище; вибираються лише Speech/clock_alarm/rain із frozen evaluation.
+Trace names генерує `tools/diagnose_stage24_lut.py` в ESP-PPQ-середовищі;
+він також створює локальний native graph для saturation/precision аналізу.
+Ці інструменти не запускають training scripts і не змінюють research repo.
+
+```powershell
+$env:PATH = 'C:/Qt/Tools/mingw1310_64/bin;' + $env:PATH
+$env:AUDIO_TEST_CC = 'C:/Qt/Tools/mingw1310_64/bin/gcc.exe'
+python tests/test_audio_processing.py
+python tests/test_audio_frontend.py
+python tests/test_audio_pipeline.py
+python tests/test_audio_classifier.py
+python tests/test_audio_service.py
+python tests/test_live_classifier.py
+```
+
+Новий live host harness використовує Windows threads і фактичний
+`main/live_classifier.c`: перевіряє незмінність processing буфера,
+прогрес capture під час довшого inference, pending replacement, tie order,
+облік вікон, STOP/restart та allocation/backend/task/inference відмови.
+Це doubles, не виконання ESP-DL або I²S.
+
+Апаратний runner потребує чинного дозволу на ESP32 для поточного завдання.
+Він зберігає всі зачеплені сектори перед write; при невдачі відновлює backup
+та звіряє readback SHA256. `--flash-baud 460800` застосовано після фактичного
+readback transport failure921600. `--reuse-restored-from` дозволений тільки
+для щойно перевіреного readback, якщо відтоді не було інших Flash writers;
+нові зачеплені сектори дочитуються до першого write. Без цієї опції
+виконується повний новий backup. Усі output directories мають бути новими.
+
+```powershell
+python tools/check_frontend_device.py --port COM42 --flash-baud 460800 `
+  --build out/stage24/live-build --output out/stage24/live-device `
+  --classify-app --classify-seconds 600 --keep-on-success
+```
+
+`--keep-on-success` залишає live-прошивку лише після успішних перевірок;
+при failure виконується restore. Після фінального STOP прошивка залишається
+готовою до наступного явного START. При перериванні host/живлення відновити
+збережений `before.bin` і перевірити readback перед подальшим використанням.

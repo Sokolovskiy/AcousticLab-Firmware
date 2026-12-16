@@ -1,0 +1,194 @@
+{
+  "samples": 144,
+  "reference_unchanged": true,
+  "domain": "desktop quantization call sites, not device kernel internals",
+  "boundary_is_not_clipping": true,
+  "layers": {
+    "mel": {
+      "elements": 884736,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.3/Relu_output_0": {
+      "elements": 7077888,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.7/Relu_output_0": {
+      "elements": 7077888,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.11/Relu_output_0": {
+      "elements": 14155776,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.15/Relu_output_0": {
+      "elements": 3538944,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.19/Relu_output_0": {
+      "elements": 7077888,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.23/Relu_output_0": {
+      "elements": 7077888,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.27/Relu_output_0": {
+      "elements": 7077888,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.31/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.35/Relu_output_0": {
+      "elements": 3538944,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.39/Relu_output_0": {
+      "elements": 3538944,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.43/Relu_output_0": {
+      "elements": 3538944,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.47/Relu_output_0": {
+      "elements": 884736,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.51/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.55/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.59/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.63/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.67/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.71/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.75/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.79/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.83/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.87/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.91/Relu_output_0": {
+      "elements": 1769472,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.95/Relu_output_0": {
+      "elements": 442368,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.99/Relu_output_0": {
+      "elements": 884736,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.103/Relu_output_0": {
+      "elements": 884736,
+      "prequant_clipped": 2,
+      "upper_boundary": 2,
+      "lower_boundary": 0
+    },
+    "/backbone/backbone.107/Relu_output_0": {
+      "elements": 884736,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/ReduceMean_output_0": {
+      "elements": 147456,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "/fc/Gemm_output_0": {
+      "elements": 75168,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    },
+    "scores": {
+      "elements": 75168,
+      "prequant_clipped": 0,
+      "upper_boundary": 0,
+      "lower_boundary": 0
+    }
+  }
+}

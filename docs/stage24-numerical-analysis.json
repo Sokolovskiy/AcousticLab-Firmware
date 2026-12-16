@@ -1,0 +1,31 @@
+{
+  "logit": {
+    "max_lsb": 10,
+    "mismatches": 3077,
+    "elements": 4176,
+    "exponent": -5
+  },
+  "device_logit_to_lut": {
+    "max_lsb": 0,
+    "mismatches": 0
+  },
+  "largest_score_difference": {
+    "sample": 3,
+    "index": 444,
+    "desktop_logit": -4.53125,
+    "device_logit": -4.5,
+    "desktop_score_lsb": 110,
+    "device_score_lsb": 295,
+    "score_delta_lsb": 185
+  },
+  "conv": {
+    "max_lsb": 1,
+    "mismatches": 3,
+    "elements": 49152,
+    "exponent": -11
+  },
+  "conv_double_accumulation": {
+    "max_lsb": 0,
+    "mismatches": 0
+  }
+}

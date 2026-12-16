@@ -1,0 +1,7 @@
+.section .rodata.stage24,"a"
+.balign 16
+.global stage24_model
+stage24_model:
+.incbin "@FIXTURES@/model.espdl"
+.global stage24_model_end
+stage24_model_end:
