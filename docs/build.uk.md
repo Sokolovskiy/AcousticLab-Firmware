@@ -1,4 +1,4 @@
-# Базовий проєкт — Stage 13
+# Збірка прошивки — Stage 15
 
 ## Обладнання та інструменти
 
@@ -11,7 +11,9 @@
   CMake перевіряє версію 6.1.0; для відтворення використовуйте цей коміт SDK.
 - Python, CMake, Ninja та Xtensa toolchain встановлюються засобами ESP-IDF.
   Сторонні компоненти та Component Manager packages не потрібні.
-- Консоль: UART0, стандартні GPIO43 TX / GPIO44 RX, 115200 baud, 8N1.
+- Консоль: UART0, стандартні GPIO43 TX / GPIO44 RX, 8N1.
+  Boot та `system_info` — 115200 baud; аудіозастосунок перемикає UART
+  на 2 000 000 baud після останнього рядка `Largest free block`.
   Другу консоль вимкнено. Рівень логування застосунку та bootloader — INFO.
 
 Централізована конфігурація — `components/hardware_config/include/hardware_config.h`
@@ -19,7 +21,7 @@
 (параметри SDK). Заголовок перевіряє критичні параметри під час компіляції.
 Згенерований `sdkconfig` локальний та не входить у Git.
 
-| Майбутнє підключення INMP441 | Контакт плати |
+| Підключення INMP441 | Контакт плати |
 | --- | --- |
 | VDD / GND | 3V3 / GND |
 | SCK (BCLK) | GPIO4 |
@@ -27,8 +29,8 @@
 | SD (DIN для ESP32) | GPIO6 |
 | L/R | GND (лівий канал) |
 
-Це зафіксований pinout для наступного етапу: Stage 13 не конфігурує ці GPIO,
-не запускає I²S/DMA, не читає мікрофон. LED і кнопки не призначено, оскільки
+Stage 15 використовує цей pinout для I²S master RX Philips: 16 kHz,
+stereo 32-bit slots, DMA 32 × 256 frames. LED і кнопки не призначено, оскільки
 точну ревізію dev board не визначено. GPIO пам'яті не використовуються
 як прикладні. Електричну схему перед апаратною перевіркою треба звірити з платою.
 
@@ -39,20 +41,29 @@ CMakeLists.txt                 # target, перевірка SDK, мінімал�
 version.txt                    # незалежна версія прошивки
 sdkconfig.defaults             # відтворювані параметри SDK
 partitions.csv                 # NVS, PHY, один factory app
-main/                          # app_main: діагностика, повідомлення ready
+main/                          # app_main: запис, обробка, діагностичні команди
 components/
   hardware_config/             # спільні константи та перевірки конфігурації
   system_info/                 # логування версії, чипа, пам'яті; перевірка N16R8
+  audio_capture/               # lifecycle I²S/DMA та декодування PCM24
+  audio_processing/            # переносима C-реалізація Gain + Limiter
+  audio_diagnostics/           # Peak/RMS/gain/limiter/errors/heap
+tests/                         # host-тести фактичного C-компонента
+tools/capture_audio.py          # явний запис через serial; Raw/Processed WAV
 docs/                          # документація та звіт перевірки
 ```
 
-`main` залежить від `system_info`, який використовує `hardware_config` і
-стандартні компоненти ESP-IDF. Не додано порожніх компонентів аудіо або inference.
+`main` поєднує `system_info` та три аудіокомпоненти. `audio_capture`
+і `audio_processing` незалежні один від одного; `audio_diagnostics` читає їхню
+статистику. Конфігурація апаратури міститься у `hardware_config`, алгоритму —
+у `audio_processing.h`. Зовнішніх packages не додано.
 `app_main` друкує версію з `esp_app_desc`, версію SDK, ревізію чипа,
 фактичні обсяги Flash/PSRAM, вільний internal/PSRAM heap та largest free block
 для обох типів пам'яті (додано у Stage 14). При помилці
-друкує ERROR і завершує старт; при успіху — INFO про готовність. Після цього
-повертається, залишаючи системний idle; періодичного polling немає.
+друкує ERROR і завершує старт; при успіху встановлює UART driver та очікує
+`START <frames>`. I²S запускається лише для запису. Основний цикл блоковано
+на UART з timeout 100 мс. Після запису й передавання всі ресурси I²S та
+PSRAM-буфер запису звільняються; UART driver залишається для наступної команди.
 
 Розмітка: partition table `0x8000`, NVS `0x9000` / `0x6000`, PHY
 `0xF000` / `0x1000`, factory `0x10000` / `0xFF0000` (до кінця 16 MiB).
@@ -86,9 +97,42 @@ bootloader і partition table. Усі команди вище працюють �
 SemVer у README. Тегів і автоматичної публікації збірка не створює.
 
 Прошивання, serial monitor, апаратні тести та будь-який доступ до ESP32
-потребують окремого дозволу; для Stage 13 їх не виконують.
+потребують окремого дозволу. Користувач явно дозволив COM42-перевірку
+та залишення перевіреної прошивки в завданні Stage 15.
 
-## Джерела та адаптації
+## Тести та апаратна перевірка Stage 15
+
+Host-тести компілюють фактичний C-компонент у DLL і викликають його через
+Python ctypes. Потрібні Windows x64 Python і MinGW GCC; Python-пакети для
+цих тестів не потрібні. Локально використано MinGW GCC 13.1.0 із Qt Tools.
+
+```powershell
+$env:PATH = 'C:/Qt/Tools/mingw1310_64/bin;' + $env:PATH
+$env:AUDIO_TEST_CC = 'C:/Qt/Tools/mingw1310_64/bin/gcc.exe'
+python tests/test_audio_processing.py
+```
+
+Команди нижче взаємодіють із пристроєм; запускати лише з явним дозволом.
+Скрипт використовує pyserial та esptool із наявного Python ESP-IDF, читає
+baud і межу тривалості з `hardware_config.h`; output має бути новим каталогом.
+
+```powershell
+. C:/Espressif/tools/Microsoft.v6.1.PowerShell_profile.ps1
+$env:PYTHONUTF8 = '1'
+python "$env:IDF_PATH/tools/idf.py" -p COM42 -b 921600 flash
+python tools/capture_audio.py --port COM42 --reset --output out/stage15/new-ambient
+python tools/capture_audio.py --port COM42 --frames 4099 --output out/stage15/new-partial
+python tools/capture_audio.py --port COM42 --stop-after 1.5 --output out/stage15/new-stop
+```
+
+Перший запис — 10 секунд навколишнього звуку; наступні перевіряють неповний
+кінцевий блок і STOP. `--reset` окремо запускає EN/RTS reset та збирає boot log;
+без нього пристрій має бути в `Audio ready`. WAV — mono PCM24, номінально
+16 kHz. Host перевіряє CRC, завершеність, counters, PCM24, відсутність rail codes,
+поріг limiter, точний Processed PCM незалежним integer oracle та Peak/RMS counters.
+`out/` і аудіофайли ігноруються Git. Деталі: [audio.uk.md](audio.uk.md).
+
+## Джерела та адаптації базового Stage 13
 
 Дослідницький репозиторій прочитано лише як технічну документацію,
 коміт `9300c03599919457a8e04abeb361858b37f390c7`:
@@ -103,5 +147,7 @@ SemVer у README. Тегів і автоматичної публікації з
 Створено новий мінімальний проєкт: застосовано лише документовані апаратні
 параметри, UART переведено на звичайний лог 115200 baud. Код, sdkconfig,
 моделі, алгоритми та дослідницькі артефакти не копіювалися.
+Адаптації Stage 9/9.1 для аудіотракту Stage 15 і точні джерела окремо описані
+у [звіті Stage 15](stage15-report.uk.md).
 Довідка Espressif: [Flash/PSRAM](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/api-guides/flash_psram_config.html),
 [система збірки](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/api-guides/build-system.html).

@@ -1,0 +1,15 @@
+test_all_pcm16_codes (__main__.ProcessingTests.test_all_pcm16_codes) ... ok
+test_attack_and_release (__main__.ProcessingTests.test_attack_and_release) ... ok
+test_decode_boundaries_and_unused_bits (__main__.ProcessingTests.test_decode_boundaries_and_unused_bits) ... ok
+test_inplace_and_reset (__main__.ProcessingTests.test_inplace_and_reset) ... ok
+test_invalid_input_is_transactional (__main__.ProcessingTests.test_invalid_input_is_transactional) ... ok
+test_quiet_dc_and_negative_floor (__main__.ProcessingTests.test_quiet_dc_and_negative_floor) ... ok
+test_random_partial_block (__main__.ProcessingTests.test_random_partial_block) ... ok
+test_silence (__main__.ProcessingTests.test_silence) ... ok
+test_sine (__main__.ProcessingTests.test_sine) ... ok
+test_state_across_dma_blocks (__main__.ProcessingTests.test_state_across_dma_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.136s
+
+OK

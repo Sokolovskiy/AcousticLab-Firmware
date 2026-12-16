@@ -1,0 +1,8 @@
+I (35184) audio_memory: before internal=386455 psram=8383016 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444
+I (35444) audio_memory: active internal=317779 psram=7071444 largest_internal=245760 largest_psram=6946816 min_internal=285748 min_psram=7071444
+I (36694) audio_diag: samples=19968 raw_peak=0.020118117 raw_rms=0.003333211 processed_peak=0.124997497 processed_rms=0.031553779
+I (36694) audio_diag: rms_gain=9.466483 gain_defined=1 gain_min=6.210938 gain_mean=12.460246 gain_max=16.000000 active=13744 clipped=0 raw_rails=0 processed_rails=0 dma_overflows=0 read_errors=0
+I (36694) audio_memory: stopped internal=386455 psram=7072292 largest_internal=245760 largest_psram=6946816 min_internal=285748 min_psram=7071444
+I (36704) app: Capture complete frames=19968 reason=1; send DUMP or DISCARD
+I (37514) audio_memory: released internal=386455 psram=8383016 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444
+I (37514) app: Audio ready

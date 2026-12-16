@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-16",
+  "firmware_version": "0.2.0-dev",
+  "firmware_bin_bytes": 220976,
+  "firmware_sha256": "99e5475988dc5cea3aa57c54cbbdd680a517727124c51e2941084634518f0a73",
+  "idf_size_bytes": 220861,
+  "base_commit": "0cea82e57808d7441121d37f4c8c8fa3e09d5f31",
+  "research_commit": "9300c03599919457a8e04abeb361858b37f390c7",
+  "source_sha256": {
+    "research/esp32s3_stage9_20261215/REPORT.uk.md": "53a45227880baeb9345d1d68d67192c77f3bcf660e9a97d7deb3e2de3023ece6",
+    "research/esp32s3_stage9_20261215/firmware/main/main.c": "e2fb3efbf5a71d3dea90a2954fae4225f8f3b0d15c8deb3a6247b4cba9863dec",
+    "research/esp32s3_stage9_1_20261215/ALGORITHM.uk.md": "8756438e780508136941d66be713b042687fd367665047811f719db0512b79c7",
+    "research/esp32s3_stage9_1_20261215/evaluate.py": "e94373a2b1a085516ad61d3b8dd720b047689cd0ed91d11f2bd9a9c75314d90e",
+    "research/esp32s3_stage9_1_20261215/REPORT.uk.md": "b5130404dfbb3c69c1142ba4cd6e5d60ee913413ccb4aef0e5ec0e75b48bc096"
+  },
+  "unit_tests": {
+    "passed": 10,
+    "failed": 0,
+    "compiler": "MinGW GCC 13.1.0",
+    "flags": "-std=c11 -O2 -Wall -Wextra -Werror -shared"
+  },
+  "baseline_stage14": {
+    "internal": 393887,
+    "psram": 8386308,
+    "largest_internal": 294912,
+    "largest_psram": 8257536
+  },
+  "sessions": {
+    "final-ambient-10s": {
+      "port": "COM42",
+      "nominal_sample_rate": 16000,
+      "requested": 160000,
+      "captured": 160000,
+      "duration_seconds": 10.0,
+      "reason": 0,
+      "dma_overflows": 0,
+      "read_errors": 0,
+      "raw": {
+        "samples": 160000,
+        "peak_fs": 0.022905707359313965,
+        "rms_fs": 0.0026701994132251076,
+        "rails": 0,
+        "nonzero": 159993
+      },
+      "processed": {
+        "samples": 160000,
+        "peak_fs": 0.12499940395355225,
+        "rms_fs": 0.029123064974665828,
+        "rails": 0,
+        "nonzero": 159993
+      },
+      "actual_rms_gain": 10.906700387403106,
+      "limiter_active_samples": 70656,
+      "gain_min": 5.45703125,
+      "gain_max": 16.0,
+      "gain_mean": 13.99708984375,
+      "checks": {
+        "crc": true,
+        "reference_exact": true,
+        "raw_pcm24": true,
+        "no_capture_errors": true,
+        "no_clipping": true,
+        "below_ceiling": true,
+        "complete": true,
+        "signal_present": true,
+        "diagnostics_match": true,
+        "no_panic": true
+      },
+      "memory_lines": [
+        "I (1304) audio_memory: before internal=386479 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=354448 min_psram=8383016",
+        "I (1564) audio_memory: active internal=317779 psram=7071444 largest_internal=245760 largest_psram=6946816 min_internal=285748 min_psram=7071444",
+        "I (11564) audio_memory: stopped internal=386455 psram=7072292 largest_internal=245760 largest_psram=6946816 min_internal=285748 min_psram=7071444",
+        "I (18084) audio_memory: released internal=386455 psram=8383016 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444"
+      ],
+      "files": {
+        "capture.uart": {
+          "bytes": 1280036,
+          "sha256": "2048c9f1dcac1760fde0e220d4895bff8bccaad099653765db9c6d707f4d4b15"
+        },
+        "device.txt": {
+          "bytes": 5144,
+          "sha256": "142349c7b050e32064d49a9cdff127479b4ff8ac496802efd8221d5a9ad5787f"
+        },
+        "processed.wav": {
+          "bytes": 480044,
+          "sha256": "4fb379c77642b1d90a3262ede46a85ecf11c91cfdba1e1ab98bcbb26f6eb1c51"
+        },
+        "raw.wav": {
+          "bytes": 480044,
+          "sha256": "27e1fb5d9ae8344268efab214c14a56b972550bbe3d7b956e99def0197f13a53"
+        }
+      },
+      "local_directory": "C:\\Projects\\AcousticLab-Firmware\\out\\stage15\\final-ambient-10s"
+    },
+    "final-partial": {
+      "port": "COM42",
+      "nominal_sample_rate": 16000,
+      "requested": 4099,
+      "captured": 4099,
+      "duration_seconds": 0.2561875,
+      "reason": 0,
+      "dma_overflows": 0,
+      "read_errors": 0,
+      "raw": {
+        "samples": 4099,
+        "peak_fs": 0.009252429008483887,
+        "rms_fs": 0.004262923880819993,
+        "rails": 0,
+        "nonzero": 4099
+      },
+      "processed": {
+        "samples": 4099,
+        "peak_fs": 0.12497997283935547,
+        "rms_fs": 0.06478019983488457,
+        "rails": 0,
+        "nonzero": 4099
+      },
+      "actual_rms_gain": 15.19618966839816,
+      "limiter_active_samples": 2483,
+      "gain_min": 13.5078125,
+      "gain_max": 16.0,
+      "gain_mean": 15.22003270614784,
+      "checks": {
+        "crc": true,
+        "reference_exact": true,
+        "raw_pcm24": true,
+        "no_capture_errors": true,
+        "no_clipping": true,
+        "below_ceiling": true,
+        "complete": true,
+        "signal_present": true,
+        "diagnostics_match": true,
+        "no_panic": true
+      },
+      "memory_lines": [
+        "I (34304) audio_memory: before internal=386455 psram=8383016 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444",
+        "I (34564) audio_memory: active internal=317779 psram=8348372 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444",
+        "I (34834) audio_memory: stopped internal=386455 psram=8349220 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444",
+        "I (35014) audio_memory: released internal=386455 psram=8383016 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444"
+      ],
+      "files": {
+        "capture.uart": {
+          "bytes": 32828,
+          "sha256": "f34b24290881a0065e69e4a280bbc547a48e723c8203e3d07beb7d77289a60d7"
+        },
+        "device.txt": {
+          "bytes": 1018,
+          "sha256": "85a8b39e14af69cc60d74c9112dc1a17e64048b2777e0d1363a1123e3f93946d"
+        },
+        "processed.wav": {
+          "bytes": 12341,
+          "sha256": "36ebc8584a86a97f87d13894e3fd8f7c1f5128779381e01b3b6ac98b28cc34d7"
+        },
+        "raw.wav": {
+          "bytes": 12341,
+          "sha256": "fc70c74c32ac6b0d54000040ec44a3768696296ccba27a81f75d83060a64322e"
+        }
+      },
+      "local_directory": "C:\\Projects\\AcousticLab-Firmware\\out\\stage15\\final-partial"
+    },
+    "final-stop": {
+      "port": "COM42",
+      "nominal_sample_rate": 16000,
+      "requested": 160000,
+      "captured": 19968,
+      "duration_seconds": 1.248,
+      "reason": 1,
+      "dma_overflows": 0,
+      "read_errors": 0,
+      "raw": {
+        "samples": 19968,
+        "peak_fs": 0.020118117332458496,
+        "rms_fs": 0.0033332105147126563,
+        "rails": 0,
+        "nonzero": 19967
+      },
+      "processed": {
+        "samples": 19968,
+        "peak_fs": 0.12499749660491943,
+        "rms_fs": 0.03155377914136175,
+        "rails": 0,
+        "nonzero": 19967
+      },
+      "actual_rms_gain": 9.466482540507013,
+      "limiter_active_samples": 13744,
+      "gain_min": 6.2109375,
+      "gain_max": 16.0,
+      "gain_mean": 12.460245768229166,
+      "checks": {
+        "crc": true,
+        "reference_exact": true,
+        "raw_pcm24": true,
+        "no_capture_errors": true,
+        "no_clipping": true,
+        "below_ceiling": true,
+        "complete": true,
+        "signal_present": true,
+        "diagnostics_match": true,
+        "no_panic": true
+      },
+      "memory_lines": [
+        "I (35184) audio_memory: before internal=386455 psram=8383016 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444",
+        "I (35444) audio_memory: active internal=317779 psram=7071444 largest_internal=245760 largest_psram=6946816 min_internal=285748 min_psram=7071444",
+        "I (36694) audio_memory: stopped internal=386455 psram=7072292 largest_internal=245760 largest_psram=6946816 min_internal=285748 min_psram=7071444",
+        "I (37514) audio_memory: released internal=386455 psram=8383016 largest_internal=245760 largest_psram=8257536 min_internal=285748 min_psram=7071444"
+      ],
+      "files": {
+        "capture.uart": {
+          "bytes": 159780,
+          "sha256": "486248ca4ce1ebcfddda4b0439a928fc6bbd6ca126b9617dad431380ba262fc4"
+        },
+        "device.txt": {
+          "bytes": 1019,
+          "sha256": "82fa60b3813ae1bb11bf5e564726969d1110f14c5d3d9195b7da9500b419ec52"
+        },
+        "processed.wav": {
+          "bytes": 59948,
+          "sha256": "b43158042b4710e69aa8202ab57edd7ec3ea86a15dbe80a53f44f629056811e8"
+        },
+        "raw.wav": {
+          "bytes": 59948,
+          "sha256": "640af34601e46e55951cb9fd393b79d31ce2cf62df90ec9549221023bb0b180b"
+        }
+      },
+      "local_directory": "C:\\Projects\\AcousticLab-Firmware\\out\\stage15\\final-stop"
+    }
+  },
+  "final_state": "0.2.0-dev Audio ready after STOP; no reset/restore after verification"
+}

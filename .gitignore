@@ -24,6 +24,9 @@ sdkconfig.local
 *.log
 *.dump
 *.core
+*.wav
+*.s32le
+*.uart
 
 # Research material and generated measurements are kept outside this repository
 /experiments/
