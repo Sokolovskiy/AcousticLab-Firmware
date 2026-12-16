@@ -1,6 +1,7 @@
 #pragma once
 
 #include "sdkconfig.h"
+#include "audio_config.h"
 
 #if !defined(CONFIG_IDF_TARGET_ESP32S3) || !defined(CONFIG_ESPTOOLPY_FLASHSIZE_16MB)
 #error "AcousticLab requires ESP32-S3 with 16 MiB Flash"
@@ -24,7 +25,6 @@
 #define ACOUSTICLAB_MIC_WS_GPIO   5
 #define ACOUSTICLAB_MIC_DATA_GPIO 6
 
-#define ACOUSTICLAB_AUDIO_RATE_HZ 16000U
 #define ACOUSTICLAB_AUDIO_FRAMES 256U
 #define ACOUSTICLAB_AUDIO_DMA_DESCRIPTORS 32U
 #define ACOUSTICLAB_AUDIO_SETTLE_BLOCKS 16U

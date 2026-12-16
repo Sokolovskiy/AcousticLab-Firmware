@@ -1,0 +1,476 @@
+{
+  "comparison": {
+    "0": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      }
+    },
+    "1": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.000889140646904707,
+        "rmse": 0.0020058250805791494,
+        "max_abs": 0.012083053588867188,
+        "bit_exact": false
+      }
+    },
+    "2": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0007030856795608997,
+        "rmse": 0.0011995414000865827,
+        "max_abs": 0.006288051605224609,
+        "bit_exact": false
+      }
+    },
+    "3": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0005430983195158964,
+        "rmse": 0.0009097819898579985,
+        "max_abs": 0.006681919097900391,
+        "bit_exact": false
+      }
+    },
+    "4": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.00048514362424612045,
+        "rmse": 0.0011963703027398904,
+        "max_abs": 0.005480766296386719,
+        "bit_exact": false
+      }
+    },
+    "5": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.000654437307578822,
+        "rmse": 0.0016596075196716245,
+        "max_abs": 0.010947704315185547,
+        "bit_exact": false
+      }
+    },
+    "6": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0003399678583567341,
+        "rmse": 0.0006663365516542621,
+        "max_abs": 0.006675243377685547,
+        "bit_exact": false
+      }
+    },
+    "7": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0002512037754058838,
+        "rmse": 0.0005597269046091018,
+        "max_abs": 0.002948284149169922,
+        "bit_exact": false
+      }
+    },
+    "8": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 3.6785163122961723e-07,
+        "rmse": 5.122682859652179e-07,
+        "max_abs": 6.556510925292969e-06,
+        "bit_exact": false
+      }
+    },
+    "9": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 4.0649130520857096e-07,
+        "rmse": 5.4908253808128e-07,
+        "max_abs": 7.152557373046875e-06,
+        "bit_exact": false
+      }
+    },
+    "10": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 1.5658874493359083e-08,
+        "rmse": 8.279354107350595e-08,
+        "max_abs": 1.043081283569336e-06,
+        "bit_exact": false
+      }
+    },
+    "11": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0009715549111509366,
+        "rmse": 0.0018652280987430906,
+        "max_abs": 0.017650604248046875,
+        "bit_exact": false
+      }
+    },
+    "12": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 1.0749014715353648e-07,
+        "rmse": 2.2770027503276059e-07,
+        "max_abs": 9.5367431640625e-07,
+        "bit_exact": false
+      }
+    },
+    "13": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 1.7446776231129963e-06,
+        "rmse": 2.850626928915109e-06,
+        "max_abs": 2.2411346435546875e-05,
+        "bit_exact": false
+      }
+    },
+    "14": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0007814411073923111,
+        "rmse": 0.002080846184989468,
+        "max_abs": 0.021487712860107422,
+        "bit_exact": false
+      }
+    },
+    "15": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.001264890655875206,
+        "rmse": 0.002524384072459131,
+        "max_abs": 0.012407779693603516,
+        "bit_exact": false
+      }
+    },
+    "16": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0013042408972978592,
+        "rmse": 0.0025136485404724605,
+        "max_abs": 0.012409210205078125,
+        "bit_exact": false
+      }
+    },
+    "17": {
+      "stage8_device": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "max_abs": 0.0,
+        "bit_exact": true
+      },
+      "stage8_tensorflow": {
+        "mae": 0.0009657517075538635,
+        "rmse": 0.0018883088647641776,
+        "max_abs": 0.009994983673095703,
+        "bit_exact": false
+      }
+    }
+  },
+  "pooled_tensorflow": {
+    "mae": 0.0005086999255789133,
+    "rmse": 0.001400366905802001,
+    "max_abs": 0.021487712860107422,
+    "bit_exact": false
+  },
+  "timing_us": {
+    "n": 540,
+    "median": 42235.0,
+    "p95": 42542.2,
+    "maximum": 42552
+  },
+  "memory_records": [
+    [
+      "baseline",
+      388399,
+      8383016,
+      294912,
+      356368,
+      7688
+    ],
+    [
+      "frontend",
+      319895,
+      8383016,
+      225280,
+      287864,
+      7688
+    ],
+    [
+      "allocated",
+      294803,
+      8320548,
+      200704,
+      262772,
+      7688
+    ],
+    [
+      "released",
+      388399,
+      8383016,
+      294912,
+      262772,
+      7688
+    ],
+    [
+      "frontend",
+      319895,
+      8383016,
+      225280,
+      262772,
+      7688
+    ],
+    [
+      "allocated",
+      294803,
+      8320548,
+      200704,
+      262772,
+      7688
+    ],
+    [
+      "released",
+      388399,
+      8383016,
+      294912,
+      262772,
+      7688
+    ],
+    [
+      "frontend",
+      319895,
+      8383016,
+      225280,
+      262772,
+      7688
+    ],
+    [
+      "allocated",
+      294803,
+      8320548,
+      200704,
+      262772,
+      7688
+    ],
+    [
+      "released",
+      388399,
+      8383016,
+      294912,
+      262772,
+      7688
+    ]
+  ],
+  "init_us": [
+    646,
+    547,
+    525
+  ],
+  "provenance": {
+    "firmware/main/main.c": "729dd581fa01c19b38f9bcf29f4d7264f71641f93eea66010b7095cff03a427e",
+    "prepare.py": "45a6b73297266272906172f65799add962f9e342a578756234d8a9c6dad5237d",
+    "prepared/fixture.h": "1b52c6630ef5837a2125b281ca79d43d76c5a83c108e6b06e17c9fc342d8a67e",
+    "input-manifest.json": "a2fd68a81e15171bcf5c6e79671bcb80167a23f99306eebe951c38c80c731eda",
+    "reference-config.json": "f700e25c1fb85077e19aacfbd0fd333865ecd2cace64c0632a63b52d7ffd9ab1"
+  },
+  "flash_restore": {
+    "covered_bytes": 835584,
+    "before_sha256": "fce0575c808a5132838ec9b6068ec7fe6702f2cd95a9e8efde99e29fabd77346",
+    "restored": true,
+    "after_sha256": "fce0575c808a5132838ec9b6068ec7fe6702f2cd95a9e8efde99e29fabd77346"
+  },
+  "artifact_sha256": {
+    "out\\stage16\\device\\capture.uart": "ef4e631b5e4d9c0f62eaf9d6aa3f23f74e9e5447c8f2e3de149d9b28155edf7a",
+    "out\\stage16\\build\\audio_frontend_test.bin": "21bf5636362cf37f75dba5170dfbaa3afab824b342478e8058863ded01a3c63f",
+    "out\\stage16\\build\\audio_frontend_test.elf": "51fa807ecc13013ff42486abf057cce8cf0451fc411303549cb5d207aac89f11",
+    "build\\acousticlab_firmware.bin": "e4854f8190912b37768c1d805749d85dbacdb3986d4ba4945f4ccc15eb648c3d"
+  },
+  "test_image_size": {
+    "version": "1.2",
+    "total_size": 767927,
+    "layout": [
+      {
+        "name": "Flash Data",
+        "total": 0,
+        "used": 621644,
+        "free": 0,
+        "parts": {
+          ".rodata": {
+            "size": 621372
+          },
+          ".appdesc": {
+            "size": 256
+          },
+          ".tdata": {
+            "size": 16
+          }
+        }
+      },
+      {
+        "name": "Flash Code",
+        "total": 0,
+        "used": 80856,
+        "free": 0,
+        "parts": {
+          ".text": {
+            "size": 80856
+          }
+        }
+      },
+      {
+        "name": "DIRAM",
+        "total": 341760,
+        "used": 51687,
+        "free": 290073,
+        "parts": {
+          ".text": {
+            "size": 35931
+          },
+          ".data": {
+            "size": 13076
+          },
+          ".bss": {
+            "size": 2680
+          }
+        }
+      },
+      {
+        "name": "IRAM",
+        "total": 16384,
+        "used": 16384,
+        "free": 0,
+        "parts": {
+          ".text": {
+            "size": 15356
+          },
+          ".vectors": {
+            "size": 1028
+          }
+        }
+      },
+      {
+        "name": "RTC SLOW",
+        "total": 8192,
+        "used": 36,
+        "free": 8156,
+        "parts": {
+          ".force_slow": {
+            "size": 36
+          }
+        }
+      },
+      {
+        "name": "RTC FAST",
+        "total": 8192,
+        "used": 24,
+        "free": 8168,
+        "parts": {
+          ".rtc_reserved": {
+            "size": 24
+          }
+        }
+      }
+    ]
+  },
+  "bin_bytes": {
+    "out\\stage16\\build\\audio_frontend_test.bin": 768048,
+    "build\\acousticlab_firmware.bin": 220976
+  },
+  "conditions": {
+    "idf": "6.1.0",
+    "esp_dsp": "1.8.2",
+    "cpu_mhz": 240,
+    "psram_mhz": 80,
+    "port": "COM42",
+    "reset_series": 1,
+    "lifecycle_cycles": 3,
+    "compiler_optimization": "PERF",
+    "stage8_commit": "9300c03599919457a8e04abeb361858b37f390c7"
+  }
+}

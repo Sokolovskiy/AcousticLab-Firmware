@@ -1,4 +1,4 @@
-# Збірка прошивки — Stage 15
+# Збірка прошивки — Stage 16
 
 ## Обладнання та інструменти
 
@@ -10,7 +10,8 @@
 - ESP-IDF **6.1.0**, коміт `fff9895c82d744c7237be8847347bdd1b07c6643`.
   CMake перевіряє версію 6.1.0; для відтворення використовуйте цей коміт SDK.
 - Python, CMake, Ninja та Xtensa toolchain встановлюються засобами ESP-IDF.
-  Сторонні компоненти та Component Manager packages не потрібні.
+  ESP-DSP **1.8.2** завантажується через ESP-IDF Component Manager;
+  manifests і `dependencies.lock` фіксують версію та content hash.
 - Консоль: UART0, стандартні GPIO43 TX / GPIO44 RX, 8N1.
   Boot та `system_info` — 115200 baud; аудіозастосунок перемикає UART
   на 2 000 000 baud після останнього рядка `Largest free block`.
@@ -43,6 +44,8 @@ sdkconfig.defaults             # відтворювані параметри SDK
 partitions.csv                 # NVS, PHY, один factory app
 main/                          # app_main: запис, обробка, діагностичні команди
 components/
+  audio_config/               # спільна номінальна частота PCM
+  audio_frontend/             # незалежні FFT512/magnitude/mel/log-mel
   hardware_config/             # спільні константи та перевірки конфігурації
   system_info/                 # логування версії, чипа, пам'яті; перевірка N16R8
   audio_capture/               # lifecycle I²S/DMA та декодування PCM24
@@ -56,7 +59,11 @@ docs/                          # документація та звіт пере
 `main` поєднує `system_info` та три аудіокомпоненти. `audio_capture`
 і `audio_processing` незалежні один від одного; `audio_diagnostics` читає їхню
 статистику. Конфігурація апаратури міститься у `hardware_config`, алгоритму —
-у `audio_processing.h`. Зовнішніх packages не додано.
+у `audio_processing.h`. `audio_frontend` має незалежний API та окремий
+тестовий застосунок; основний застосунок його не викликає. Параметри
+спектральної обробки містяться в `audio_frontend.h`, точні коефіцієнти —
+в `coefficients.h`. Частоту PCM винесено з `hardware_config.h` у
+`audio_config.h` зі збереженням назви константи й значення 16000 Hz.
 `app_main` друкує версію з `esp_app_desc`, версію SDK, ревізію чипа,
 фактичні обсяги Flash/PSRAM, вільний internal/PSRAM heap та largest free block
 для обох типів пам'яті (додано у Stage 14). При помилці

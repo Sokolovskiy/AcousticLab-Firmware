@@ -6,11 +6,13 @@
 
 ## Стан репозиторію
 
-Stage 15: ESP-IDF 6.1.0-проєкт для ESP32-S3 N16R8 із Flash 16 MiB
+Stage 16: ESP-IDF 6.1.0-проєкт для ESP32-S3 N16R8 із Flash 16 MiB
 та octal PSRAM 8 MiB. Компоненти `audio_capture`, `audio_processing` і
 `audio_diagnostics` захоплюють INMP441 через I²S/DMA та формують основний
 вихід Processed PCM24 після Gain ×16 + Limiter. Raw PCM24 доступний для
-діагностики. Audio Frontend і нейромережу не інтегровано.
+діагностики. Окремий компонент `audio_frontend` реалізує FFT512 і log-mel
+за перевіреним контрактом Stage 8 на ESP-DSP 1.8.2. У тракт захоплення
+frontend і нейромережу не інтегровано.
 Збірка не потребує підключення або перепрошивання ESP32.
 
 Базову прошивку перевірено на фізичній платі через COM42: ініціалізація
@@ -19,6 +21,9 @@ Flash/PSRAM, штатний memory test і три перезапуски. Рез
 Реалізація аудіотракту, тести й апаратні результати:
 [звіт Stage 15](docs/stage15-report.uk.md),
 [інтерфейси та протокол](docs/audio.uk.md).
+
+API, ресурси й джерела frontend: [документація компонента](docs/audio-frontend.uk.md).
+Перевірки, числове порівняння та метрики: [звіт Stage 16](docs/stage16-report.uk.md).
 
 Структура, обладнання, залежності та команди: [посібник збірки](docs/build.uk.md).
 

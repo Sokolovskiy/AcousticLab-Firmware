@@ -15,7 +15,9 @@ import serial
 
 def hardware_constant(name):
     header = Path(__file__).resolve().parents[1] / 'components/hardware_config/include/hardware_config.h'
-    match = re.search(r'^#define ' + re.escape(name) + r' (\d+)U?$', header.read_text(), re.M)
+    shared = header.parents[2] / 'audio_config/include/audio_config.h'
+    match = re.search(r'^#define ' + re.escape(name) + r' (\d+)U?$',
+                      header.read_text() + '\n' + shared.read_text(), re.M)
     if not match:
         raise ValueError(f'Missing integer hardware constant: {name}')
     return int(match[1])

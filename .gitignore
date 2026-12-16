@@ -63,3 +63,8 @@ venv/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Isolated frontend test project outputs
+/tests/frontend/managed_components/
+/tests/frontend/sdkconfig
+/tests/frontend/build/
