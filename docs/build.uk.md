@@ -1,4 +1,4 @@
-# Збірка прошивки — Stage 19
+# Збірка прошивки — Stage 20
 
 ## Обладнання та інструменти
 
@@ -44,6 +44,7 @@ sdkconfig.defaults             # відтворювані параметри SDK
 partitions.csv                 # NVS, PHY, один factory app
 main/                          # app_main: запис, обробка, діагностичні команди
 components/
+  audio_classifier/           # незалежний API, без production inference backend
   audio_service/              # безперервний режим, вікна, lifecycle, стан
   audio_config/               # спільна номінальна частота PCM
   audio_frontend/             # незалежні FFT512/magnitude/mel/log-mel
@@ -218,6 +219,41 @@ Stage 17 harness і порівнюється з цим frozen output. Фікст
 у [звіті Stage 15](stage15-report.uk.md).
 Довідка Espressif: [Flash/PSRAM](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/api-guides/flash_psram_config.html),
 [система збірки](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/api-guides/build-system.html).
+
+## Перевірки classifier Stage 20
+
+Host: Windows x64 Python і той самий MinGW GCC 13.1.0; жодних datasets,
+NumPy, SDK або пристрою для нового тесту не потрібно.
+
+```powershell
+$env:PATH = 'C:/Qt/Tools/mingw1310_64/bin;' + $env:PATH
+$env:AUDIO_TEST_CC = 'C:/Qt/Tools/mingw1310_64/bin/gcc.exe'
+python tests/test_audio_classifier.py
+python tests/test_audio_processing.py
+python tests/test_audio_service.py
+```
+
+Classifier runner компілює фактичний C-компонент із `-Wall -Wextra -Werror
+-Wpedantic`, запускає synthetic harness і host-only відмову calloc.
+Артефакти — `out/stage20/host/`. Незалежна ESP-IDF тестова збірка компілює
+цей же компонент і synthetic harness із реальними SDK headers/toolchain.
+Вона не є запуском тестів на ESP32. Основна minimal build не використовує
+classifier і не втягує його чи mock у production firmware.
+
+```powershell
+. C:/Espressif/tools/Microsoft.v6.1.PowerShell_profile.ps1
+$env:PYTHONUTF8 = '1'
+$stage20Root = (Get-Location).Path
+python "$env:IDF_PATH/tools/idf.py" build
+python "$env:IDF_PATH/tools/idf.py" size
+python "$env:IDF_PATH/tools/idf.py" -C tests/classifier `
+  -B "$stage20Root/out/stage20/idf-build" `
+  "-DSDKCONFIG=$stage20Root/out/stage20/sdkconfig" `
+  "-DSDKCONFIG_DEFAULTS=$stage20Root/sdkconfig.defaults;$stage20Root/tests/classifier/sdkconfig.defaults" build
+```
+
+Ці команди не відкривають serial. Повний набір numerical regressions
+frontend/pipeline і його історичні prerequisites описані нижче.
 
 ## Чиста фінальна перевірка Stage 19
 
