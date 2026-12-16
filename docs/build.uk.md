@@ -1,4 +1,4 @@
-# Збірка прошивки — Stage 18
+# Збірка прошивки — Stage 19
 
 ## Обладнання та інструменти
 
@@ -218,3 +218,26 @@ Stage 17 harness і порівнюється з цим frozen output. Фікст
 у [звіті Stage 15](stage15-report.uk.md).
 Довідка Espressif: [Flash/PSRAM](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/api-guides/flash_psram_config.html),
 [система збірки](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/api-guides/build-system.html).
+
+## Чиста фінальна перевірка Stage 19
+
+Без serial-доступу, після активації ESP-IDF, з кореня репозиторію:
+
+```powershell
+$stage19Root = (Get-Location).Path
+# Каталог build має бути новим; окремий SDKCONFIG не успадковує локальний sdkconfig.
+python "$env:IDF_PATH/tools/idf.py" -B out/stage19/build `
+  "-DSDKCONFIG=$stage19Root/out/stage19/sdkconfig" build
+python "$env:IDF_PATH/tools/idf.py" -B out/stage19/build size
+```
+
+Усі host-регресії: `tests/test_audio_processing.py`,
+`tests/test_audio_frontend.py`, `tests/test_audio_pipeline.py`,
+`tests/test_audio_service.py` (команди `python <шлях>`). Processing/service
+потребують MinGW у PATH та `AUDIO_TEST_CC`, frontend/pipeline — NumPy.
+Frontend додатково читає frozen `prepared/*-device.npz` і `*-reference.npz`
+із `../AcousticLab/research/esp32s3_stage8_20261215/`; це read-only
+історичні references, не новий експеримент. Pipeline читає локальні
+`out/stage17/` fixtures/evidence та Stage 16 capture. Сам checkout без цих
+матеріалів не відтворює numerical regressions. Попередні дозволи на COM42
+були обмежені відповідними етапами й не дозволяють доступ у новому завданні.
