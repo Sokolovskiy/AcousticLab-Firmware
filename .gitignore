@@ -9,6 +9,8 @@ CMakeCache.txt
 compile_commands.json
 sdkconfig.old
 sdkconfig.local
+/sdkconfig
+/managed_components/
 
 # Generated firmware, object files and debug output
 *.bin
