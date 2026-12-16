@@ -15,6 +15,7 @@ p.add_argument('--build', required=True, type=Path)
 p.add_argument('--output', required=True, type=Path)
 p.add_argument('--stage', default='stage16', choices=['stage16', 'stage17'])
 p.add_argument('--capture-app', action='store_true', help='Validate the production recording service instead of fixture firmware')
+p.add_argument('--stream-app', action='store_true', help='Validate Stage 18 continuous service and WAV coexistence')
 a = p.parse_args()
 a.output.mkdir(parents=True, exist_ok=False)
 build = a.build.resolve()
@@ -39,6 +40,10 @@ try:
     for offset, path in files:
         args.extend([hex(offset), str(path)])
     esptool(*args)
+    if a.stream_app:
+        subprocess.run([sys.executable, str(Path(__file__).with_name('check_stream_device.py')),
+                        '--port', a.port, '--output', str(a.output/'stream')], check=True)
+        sys.exit(0)
     if a.capture_app:
         for name, options in [('ambient', ['--reset']), ('partial', ['--frames', '4099']),
                               ('stop', ['--stop-after', '1.5'])]:

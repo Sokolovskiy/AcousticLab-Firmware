@@ -6,6 +6,7 @@
 #include "audio_diagnostics.h"
 #include "audio_frontend.h"
 #include "audio_processing.h"
+#include "audio_service.h"
 #include "driver/uart.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
@@ -17,6 +18,31 @@ static int32_t raw_block[ACOUSTICLAB_AUDIO_FRAMES];
 static int32_t processed_block[ACOUSTICLAB_AUDIO_FRAMES];
 #define FRONTEND_PATCH_HOP 8000U
 _Static_assert(ACOUSTICLAB_AUDIO_FRAMES % AUDIO_LIMITER_BLOCK == 0, "Aligned limiter blocks required");
+
+static void stream(void)
+{
+    esp_err_t err = audio_service_start();
+    audio_service_log();
+    if (err == ESP_OK) {
+        ESP_LOGI("app", "Streaming; S stops, ? reports status");
+        uint32_t blocks = 0;
+        for (;;) {
+            uint8_t command;
+            if (uart_read_bytes(UART_NUM_0, &command, 1, 0) == 1) {
+                if (command == 'S') break;
+                if (command == '?') audio_service_log();
+            }
+            err = audio_service_step();
+            if (err != ESP_OK) break;
+            /* Five-second heartbeat, bounded output at the diagnostic baud. */
+            if (++blocks % 320 == 0) audio_service_log();
+        }
+    }
+    esp_err_t cleanup = audio_service_stop();
+    audio_service_log();
+    ESP_LOGI("app", "Stream complete status=%s cleanup=%s", esp_err_to_name(err), esp_err_to_name(cleanup));
+    ESP_LOGI("app", "Audio ready");
+}
 
 static void dump(const int32_t *recording, uint32_t count, uint32_t requested,
                  audio_capture_stats_t errors, uint32_t reason)
@@ -40,7 +66,7 @@ void app_main(void)
     ESP_ERROR_CHECK(uart_wait_tx_done(UART_NUM_0, pdMS_TO_TICKS(1000)));
     ESP_ERROR_CHECK(uart_set_baudrate(UART_NUM_0, ACOUSTICLAB_DIAGNOSTIC_BAUD));
     audio_diagnostics_memory("idle");
-    ESP_LOGI("app", "Audio ready; START <frames>, S during capture, DUMP after capture; baud=%u",
+    ESP_LOGI("app", "Audio ready; STREAM, STATUS, STOP, START <frames>, S during capture, DUMP after capture; baud=%u",
              ACOUSTICLAB_DIAGNOSTIC_BAUD);
     for (;;) {
         char line[48];
@@ -54,6 +80,18 @@ void app_main(void)
             else too_long = true;
         }
         line[length] = 0;
+        if (!too_long && !strcmp(line, "STATUS")) { audio_service_log(); continue; }
+        if (!too_long && !strcmp(line, "STOP")) {
+            esp_err_t cleanup = audio_service_stop();
+            ESP_LOGI("app", "Service stop: %s", esp_err_to_name(cleanup));
+            audio_service_log();
+            continue;
+        }
+        if (!audio_service_is_idle()) {
+            ESP_LOGE("app", "Service cleanup pending; use STOP before starting audio");
+            continue;
+        }
+        if (!too_long && !strcmp(line, "STREAM")) { stream(); continue; }
         uint32_t requested = 0;
         char extra;
         if (too_long || sscanf(line, "START %" SCNu32 " %c", &requested, &extra) != 1 || !requested ||

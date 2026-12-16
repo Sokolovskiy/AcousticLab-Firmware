@@ -1,4 +1,4 @@
-# Збірка прошивки — Stage 17
+# Збірка прошивки — Stage 18
 
 ## Обладнання та інструменти
 
@@ -44,6 +44,7 @@ sdkconfig.defaults             # відтворювані параметри SDK
 partitions.csv                 # NVS, PHY, один factory app
 main/                          # app_main: запис, обробка, діагностичні команди
 components/
+  audio_service/              # безперервний режим, вікна, lifecycle, стан
   audio_config/               # спільна номінальна частота PCM
   audio_frontend/             # незалежні FFT512/magnitude/mel/log-mel
   hardware_config/             # спільні константи та перевірки конфігурації
@@ -56,7 +57,8 @@ tools/capture_audio.py          # явний запис через serial; Raw/P
 docs/                          # документація та звіт перевірки
 ```
 
-`main` поєднує `system_info` та чотири аудіокомпоненти. `audio_capture`
+`main` поєднує `system_info`, діагностичний запис і потоковий `audio_service`.
+`audio_capture`
 і `audio_processing` незалежні один від одного; `audio_diagnostics` читає їхню
 статистику. Конфігурація апаратури міститься у `hardware_config`, алгоритму —
 у `audio_processing.h`. `audio_frontend` має незалежний API та окремі
@@ -75,6 +77,15 @@ PSRAM-буфер запису звільняються; UART driver залиша
 Із Stage 17 frontend існує одночасно з capture/DMA; повні патчі 15600 samples
 обробляються після stop/deinit з hop 8000, без padding. Його workspace та
 PSRAM output звільняються перед очікуванням DUMP; AUD5 PCM payload збережено.
+
+Із Stage 18 команда `STREAM` запускає аналіз під час активного I²S без
+накопичення запису; `S` зупиняє, `?` показує стан. Потоки й `START` є
+взаємовиключними, ними володіє один `app_main`. У стані очікування також
+доступні `STATUS` та `STOP`. API, пам'ять, lifecycle і команда апаратної
+перевірки: [audio-service.uk.md](audio-service.uk.md).
+
+Додаткова host-регресія Stage 18 (із MinGW у PATH та `AUDIO_TEST_CC`):
+`python tests/test_audio_service.py`. Результати: [звіт Stage 18](stage18-report.uk.md).
 
 Розмітка: partition table `0x8000`, NVS `0x9000` / `0x6000`, PHY
 `0xF000` / `0x1000`, factory `0x10000` / `0xFF0000` (до кінця 16 MiB).

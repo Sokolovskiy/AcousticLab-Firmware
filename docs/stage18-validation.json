@@ -1,0 +1,307 @@
+{
+  "stage": 18,
+  "date": "2026-12-16",
+  "version": "0.4.0-dev",
+  "base_commit": "f08c06d",
+  "branch": "codex/stage18-continuous-audio",
+  "tests": {
+    "firmware_build": "PASS",
+    "firmware_size": "PASS",
+    "processing_host": 10,
+    "frontend_host_frozen_stage16": 5,
+    "pipeline_host_frozen_stage17": 6,
+    "service_host": {
+      "status": "PASS",
+      "cycles": 3,
+      "samples_per_cycle": 512000,
+      "exact_windows": 189,
+      "fault_injection": [
+        "PSRAM allocation 1/2",
+        "frontend init",
+        "capture init",
+        "capture start",
+        "read",
+        "processing invalid PCM",
+        "frontend process",
+        "DMA overflow",
+        "overflow during FFT",
+        "stop",
+        "deinit",
+        "start and deinit combined"
+      ]
+    },
+    "production_hardware": "PASS",
+    "stream_heap_integrity": "PASS",
+    "repeated_stop_status": "PASS"
+  },
+  "hardware": {
+    "port": "COM42",
+    "flash": {
+      "covered_bytes": 319488,
+      "before_sha256": "352c35c04e300b0309b1d063254c0fa69ef21a508d64c873f6531d45e6198297",
+      "restored": true,
+      "after_sha256": "352c35c04e300b0309b1d063254c0fa69ef21a508d64c873f6531d45e6198297"
+    },
+    "cycles": [
+      {
+        "cycle": 0,
+        "seconds": 12,
+        "stop_latency_seconds": 0.01464409998152405,
+        "final": {
+          "samples": 193792,
+          "patches": 23,
+          "buffered": 0,
+          "fft_max_us": 55339,
+          "step_max_us": 74773,
+          "feature_crc32": "e91376c0"
+        },
+        "memory": [
+          {
+            "phase": "stream_before",
+            "internal": 384175,
+            "psram": 8383016,
+            "largest_internal": 286720,
+            "largest_psram": 8257536,
+            "min_internal": 352144,
+            "min_psram": 8383016
+          },
+          {
+            "phase": "stream_active",
+            "internal": 246971,
+            "psram": 8295120,
+            "largest_internal": 172032,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8295120
+          },
+          {
+            "phase": "stream_released",
+            "internal": 384151,
+            "psram": 8383016,
+            "largest_internal": 286720,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8295120
+          }
+        ],
+        "final_diagnostics": [
+          "I (13727) audio_diag: samples=193792 raw_peak=0.012664199 raw_rms=0.001343492 processed_peak=0.124997497 processed_rms=0.017050484",
+          "I (13737) audio_diag: rms_gain=12.691166 gain_defined=1 gain_min=9.867188 gain_mean=15.884890 gain_max=16.000000 active=6912 clipped=0 raw_rails=0 processed_rails=0 dma_overflows=0 read_errors=0"
+        ]
+      },
+      {
+        "cycle": 1,
+        "seconds": 35,
+        "stop_latency_seconds": 0.012199999997392297,
+        "final": {
+          "samples": 561408,
+          "patches": 69,
+          "buffered": 0,
+          "fft_max_us": 55332,
+          "step_max_us": 74779,
+          "feature_crc32": "b57def49"
+        },
+        "memory": [
+          {
+            "phase": "stream_before",
+            "internal": 384151,
+            "psram": 8383016,
+            "largest_internal": 286720,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8099536
+          },
+          {
+            "phase": "stream_active",
+            "internal": 246971,
+            "psram": 8295120,
+            "largest_internal": 172032,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8099536
+          },
+          {
+            "phase": "stream_released",
+            "internal": 384151,
+            "psram": 8383016,
+            "largest_internal": 286720,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8099536
+          }
+        ],
+        "final_diagnostics": [
+          "I (53097) audio_diag: samples=561408 raw_peak=0.004961133 raw_rms=0.000747118 processed_peak=0.079378128 processed_rms=0.011953882",
+          "I (53097) audio_diag: rms_gain=16.000000 gain_defined=1 gain_min=16.000000 gain_mean=16.000000 gain_max=16.000000 active=0 clipped=0 raw_rails=0 processed_rails=0 dma_overflows=0 read_errors=0"
+        ]
+      },
+      {
+        "cycle": 2,
+        "seconds": 12,
+        "stop_latency_seconds": 0.014508399995975196,
+        "final": {
+          "samples": 193536,
+          "patches": 23,
+          "buffered": 0,
+          "fft_max_us": 55334,
+          "step_max_us": 74766,
+          "feature_crc32": "213f656a"
+        },
+        "memory": [
+          {
+            "phase": "stream_before",
+            "internal": 384151,
+            "psram": 8383016,
+            "largest_internal": 286720,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8099536
+          },
+          {
+            "phase": "stream_active",
+            "internal": 246971,
+            "psram": 8295120,
+            "largest_internal": 172032,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8099536
+          },
+          {
+            "phase": "stream_released",
+            "internal": 384151,
+            "psram": 8383016,
+            "largest_internal": 286720,
+            "largest_psram": 8257536,
+            "min_internal": 214940,
+            "min_psram": 8099536
+          }
+        ],
+        "final_diagnostics": [
+          "I (65517) audio_diag: samples=193536 raw_peak=0.005350828 raw_rms=0.000632656 processed_peak=0.085613251 processed_rms=0.010122495",
+          "I (65517) audio_diag: rms_gain=16.000000 gain_defined=1 gain_min=16.000000 gain_mean=16.000000 gain_max=16.000000 active=0 clipped=0 raw_rails=0 processed_rails=0 dma_overflows=0 read_errors=0"
+        ]
+      }
+    ],
+    "wav": {
+      "port": "COM42",
+      "nominal_sample_rate": 16000,
+      "requested": 32000,
+      "captured": 32000,
+      "duration_seconds": 2.0,
+      "reason": 0,
+      "dma_overflows": 0,
+      "read_errors": 0,
+      "raw": {
+        "samples": 32000,
+        "peak_fs": 0.00427699089050293,
+        "rms_fs": 0.0007449672246776222,
+        "rails": 0,
+        "nonzero": 31998
+      },
+      "processed": {
+        "samples": 32000,
+        "peak_fs": 0.06843185424804688,
+        "rms_fs": 0.011919475594841956,
+        "rails": 0,
+        "nonzero": 31998
+      },
+      "actual_rms_gain": 16.0,
+      "limiter_active_samples": 0,
+      "gain_min": 16.0,
+      "gain_max": 16.0,
+      "gain_mean": 16.0,
+      "checks": {
+        "crc": true,
+        "reference_exact": true,
+        "raw_pcm24": true,
+        "no_capture_errors": true,
+        "no_clipping": true,
+        "below_ceiling": true,
+        "complete": true,
+        "signal_present": true,
+        "diagnostics_match": true,
+        "no_panic": true
+      },
+      "memory_lines": [
+        "I (13907) audio_memory: before internal=384151 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=214940 min_psram=8295120",
+        "I (14167) audio_memory: active internal=246971 psram=8099536 largest_internal=172032 largest_psram=7995392 min_internal=214940 min_psram=8099536",
+        "I (16167) audio_memory: stopped internal=315647 psram=8100384 largest_internal=221184 largest_psram=7995392 min_internal=214940 min_psram=8099536",
+        "I (16337) audio_memory: frontend_released internal=384151 psram=8124964 largest_internal=286720 largest_psram=7995392 min_internal=214940 min_psram=8099536",
+        "I (17647) audio_memory: released internal=384151 psram=8383016 largest_internal=286720 largest_psram=8257536 min_internal=214940 min_psram=8099536"
+      ],
+      "files": {
+        "capture.uart": {
+          "bytes": 256036,
+          "sha256": "bb9ed81698acc162f523ea3252e857bbf619dcf49c74b24c4cece50acee5bee4"
+        },
+        "device.txt": {
+          "bytes": 1245,
+          "sha256": "6593975a9f67966d1849e3b54d4823bbd53ef8f6f58925bb30afc45843782539"
+        },
+        "processed.wav": {
+          "bytes": 96044,
+          "sha256": "a102069313411b1eb46e93466d635f513d20da4f13b234d0cf2713fe7b52b66a"
+        },
+        "raw.wav": {
+          "bytes": 96044,
+          "sha256": "6f8ecad2da8fdcbece4ee9db3d64932afbd7051e67ee4d2f808affd83d2ba7f9"
+        }
+      }
+    }
+  },
+  "build": {
+    "image_bytes": 250925,
+    "bin_bytes": 251040,
+    "bin_sha256": "09b42cf94e0b575142c20aff05f29323eeb6efd3103779723a375b605ec4559e",
+    "diram_bytes": 60583,
+    "diram_text": 40343,
+    "diram_data": 13288,
+    "diram_bss": 6952
+  },
+  "evidence_files": {
+    "out/stage18/final/state.json": {
+      "bytes": 229,
+      "sha256": "124dfc2fc88d430feb10961923a3808882072f74dd1fc091155857b210a9928d"
+    },
+    "out/stage18/final/stream/boot.txt": {
+      "bytes": 4231,
+      "sha256": "5f353f90429e0f3301875cca5327c4c19825762a3336f8c7d13c5696a55f49f2"
+    },
+    "out/stage18/final/stream/cycle0.txt": {
+      "bytes": 5023,
+      "sha256": "2786aa37a769d6cf47ddde8f62374ec254d918624d43a3e34a54ec6f2f2f470c"
+    },
+    "out/stage18/final/stream/cycle1.txt": {
+      "bytes": 7736,
+      "sha256": "341cef494685f2981e27605b9df9481d4ecb1fa9baf4fe57eb71a71eb60189d5"
+    },
+    "out/stage18/final/stream/cycle2.txt": {
+      "bytes": 5028,
+      "sha256": "101717815067627ab9f4372ce4c26b328778492846f1f5af716c4a1379b22e44"
+    },
+    "out/stage18/final/stream/results.json": {
+      "bytes": 7806,
+      "sha256": "31bab2aa264bf447dd95ed12db13b5c2ee7c079de08011d81c5eadce4367c74d"
+    },
+    "out/stage18/final/stream/wav/capture.uart": {
+      "bytes": 256036,
+      "sha256": "bb9ed81698acc162f523ea3252e857bbf619dcf49c74b24c4cece50acee5bee4"
+    },
+    "out/stage18/final/stream/wav/device.txt": {
+      "bytes": 1245,
+      "sha256": "6593975a9f67966d1849e3b54d4823bbd53ef8f6f58925bb30afc45843782539"
+    },
+    "out/stage18/final/stream/wav/processed.wav": {
+      "bytes": 96044,
+      "sha256": "a102069313411b1eb46e93466d635f513d20da4f13b234d0cf2713fe7b52b66a"
+    },
+    "out/stage18/final/stream/wav/raw.wav": {
+      "bytes": 96044,
+      "sha256": "6f8ecad2da8fdcbece4ee9db3d64932afbd7051e67ee4d2f808affd83d2ba7f9"
+    },
+    "out/stage18/final/stream/wav/results.json": {
+      "bytes": 2285,
+      "sha256": "4b5f83f92cac54864e92c8f7ca8bf6ffe5d774ccda2455b2d262f58c1e3b9879"
+    }
+  }
+}
