@@ -33,7 +33,8 @@ with (a.build / 'classifier_espdl_full_test.elf').open('rb') as stream:
         hashes[key] = digest
 summary = {'model': 'Standard YAMNet W16A16, 521 outputs (Stage 4)',
            'linked_assets': hashes,
-           'reference_sha256': hashlib.sha256((root / 'tests/espdl_full/reference.json').read_bytes()).hexdigest()}
+           'reference_sha256': hashlib.sha256((root / 'tests/espdl_full/reference.json').read_bytes()
+                                              .replace(b'\r\n', b'\n')).hexdigest()}
 binary = a.build / 'classifier_espdl_full_test.bin'
 summary['image'] = {'bin_bytes': binary.stat().st_size,
                     'bin_sha256': hashlib.sha256(binary.read_bytes()).hexdigest()}
