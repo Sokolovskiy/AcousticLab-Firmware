@@ -1,0 +1,60 @@
+# Build output and local tool caches
+/build/
+/out/
+/dist/
+.pio/
+.cache/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+sdkconfig.old
+sdkconfig.local
+
+# Generated firmware, object files and debug output
+*.bin
+*.elf
+*.hex
+*.map
+*.o
+*.obj
+*.a
+*.d
+*.log
+*.dump
+*.core
+
+# Research material and generated measurements are kept outside this repository
+/experiments/
+/research/
+/models/
+/data/
+/datasets/
+/artifacts/
+/recordings/
+/captures/
+
+# Local secrets; sanitized examples may be tracked
+.env
+.env.*
+!.env.example
+secrets.*
+!secrets.example.*
+*.pem
+*.key
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
